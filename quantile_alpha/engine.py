@@ -27,6 +27,7 @@ class Config:
     # --- sample: holding months, inclusive. Hard-coded. Yahoo's share counts start in October 2015
     first_holding_month: str = "2016-01"           # Jan 2016 - Dec 2025 (120 months)
     last_holding_month: str = "2025-12"
+    after_sample_last_month: str = "2026-11"       # section 8.8 follows the frozen rule from January to November 2026
     # --- raw daily data window. NOTE: yfinance treats `end` as exclusive
     data_start: str = "2014-06-01"                 # the first signal needs prices from October 2014
     data_end_exclusive: str = "2026-01-01"
@@ -58,6 +59,8 @@ class Config:
     # --- benchmarks and risk-free proxy
     benchmark: str = "SPY"                         # investable S&P 500 total-return proxy
     momentum_fund: str = "SPMO"                    # real fund on the S&P 500 Momentum index: check of the replication
+    benchmark_fee: float = 0.000945                # SPY's gross expense ratio a year (State Street, 2026): quoted, not computed
+    momentum_fund_fee: float = 0.0013              # SPMO's expense ratio a year (Invesco, 2026): quoted, not computed
     market_index: str = "^SP500TR"                 # long history for the Monte Carlo regime estimates
     rf_series: str = "DGS3MO"                      # 3-month Treasury constant-maturity yield (FRED)
     recession_series: str = "USREC"                # NBER recession indicator (FRED)
@@ -340,7 +343,8 @@ def yahoo_shares(symbols, start, end_exclusive, workers=8, retries=3, pause=1.5,
 
     Yahoo answers one symbol per request. A symbol without share data must not be confused with a failed request:
     the reference symbol `canary` is asked first and must return data, and a symbol that returns nothing or raises
-    an error is asked again up to `retries` times before it is recorded as having no share counts.
+    an error is asked again up to `retries` times before it is recorded as having no share counts. Requests that still
+    fail, as happens when Yahoo limits the number of requests from a shared address, are repeated after a pause.
     """
     from concurrent.futures import ThreadPoolExecutor
 
@@ -357,7 +361,11 @@ def yahoo_shares(symbols, start, end_exclusive, workers=8, retries=3, pause=1.5,
             time.sleep(pause * (attempt + 1))
         return symbol, None, outcome
 
-    if one(canary)[1] is None:
+    for wait in (0, 30, 60):                              # a rate limit (HTTP 429) usually clears within a minute
+        time.sleep(wait)
+        if one(canary)[1] is not None:
+            break
+    else:
         raise RuntimeError(f"Yahoo returned no share counts for {canary}: network or rate limit problem, not missing "
                            "data. Wait a few minutes and run the cell again.")
     todo = list(dict.fromkeys(symbols))
@@ -365,6 +373,15 @@ def yahoo_shares(symbols, start, end_exclusive, workers=8, retries=3, pause=1.5,
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for symbol, s, outcome in pool.map(one, todo):
             status[symbol] = outcome
+            if s is not None:
+                shares[symbol] = s
+    for wait in (30, 60):                                 # requests that failed are repeated one by one after a pause
+        failed = [t for t, o in status.items() if o.startswith("request failed")]
+        if not failed:
+            break
+        time.sleep(wait)
+        for symbol in failed:
+            _, s, status[symbol] = one(symbol)
             if s is not None:
                 shares[symbol] = s
     failed = [t for t, o in status.items() if o.startswith("request failed")]
@@ -1352,6 +1369,14 @@ def performance_stats(r, rf, bench=None, is_benchmark=False):
                     "appraisal_ratio": mm["alpha"] / mm["resid_vol"] if mm["resid_vol"] > 0 else np.nan,
                     "share_months_ahead": float((active > 0).mean())})
     return out
+
+
+def satellite_mix(r_satellite, r_core, share):
+    """Monthly returns of a portfolio that holds `share` in the satellite and the rest in the core fund, set back to
+    these weights at every month-end. No trading cost is charged for setting the weights back."""
+    if not 0.0 <= share <= 1.0:
+        raise ValueError("the satellite's share must lie between 0 and 1")
+    return (share * r_satellite + (1.0 - share) * r_core.reindex(r_satellite.index)).rename("mix")
 
 
 def turnover_summary(run):

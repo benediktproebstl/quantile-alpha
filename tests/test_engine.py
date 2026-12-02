@@ -323,6 +323,10 @@ def test_metric_formulas_alpha_is_annualised_and_beta_is_not():
     assert b["beta"] == 1.0 and b["alpha"] == 0.0 and np.isnan(b["info_ratio"])   # undefined, reported as missing
     dd = performance_stats(pd.Series([-0.10, 0.05, -0.20, 0.30], index=idx[:4]), rf)
     assert abs(dd["max_drawdown"] - (0.9 * 1.05 * 0.8 - 1.0)) < 1e-12       # the peak is the initial value of 1
+    fifth = performance_stats(satellite_mix(r, bench, 0.2), rf, bench)      # a fifth in the strategy, the rest in the benchmark
+    assert abs(fifth["active_return"] - 0.2 * s["active_return"]) < 1e-12 and abs(fifth["tracking_error"] - 0.2 * s["tracking_error"]) < 1e-12
+    assert abs(fifth["beta"] - (0.2 * s["beta"] + 0.8)) < 1e-9 and abs(fifth["alpha"] - 0.2 * s["alpha"]) < 1e-9
+    assert satellite_mix(r, bench, 0.0).equals(bench.rename("mix")) and satellite_mix(r, bench, 1.0).equals(r.rename("mix"))
 
 
 def test_changing_future_prices_does_not_change_earlier_decisions():
