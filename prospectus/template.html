@@ -13,7 +13,7 @@
 {%- macro todo(text) -%}<span class="todo">{{ text }}</span>{%- endmacro -%}
 {%- macro footer(n) -%}
 <div class="page-footer">
-  <span><b>Quantile Alpha</b> &nbsp;·&nbsp; Investor prospectus{% if d.moodle_group %} &nbsp;·&nbsp; Group {{ d.moodle_group }}{% endif %}{% if draft %} &nbsp;·&nbsp; Draft{% endif %}</span>
+  <span><b>Quantile Alpha</b> &nbsp;|&nbsp; Investor prospectus{% if d.moodle_group %} &nbsp;|&nbsp; Group {{ d.moodle_group }}{% endif %}{% if draft %} &nbsp;|&nbsp; Draft{% endif %}</span>
   <span>{{ n }} / 7</span>
 </div>
 {%- endmacro -%}
@@ -21,7 +21,7 @@
 <!-- ============================== cover ============================== -->
 <section class="page cover" data-page="cover">
   <div class="top">
-    <div class="mark"><i></i><span>Investor prospectus</span></div>
+    <div class="mark"><span>Investor prospectus</span></div>
     {% if draft %}<span class="pill">Draft</span>{% endif %}
   </div>
 
@@ -367,11 +367,11 @@
       <h2>In a retail account with {{ k.retail_capital }}</h2>
       <dl class="rows compact">
         <div><dt>Positions</dt><dd>{{ k.retail_positions }}</dd></div>
-        <div><dt>Largest and smallest position</dt><dd>{{ k.retail_largest }} &nbsp;·&nbsp; {{ k.retail_smallest }}</dd></div>
+        <div><dt>Largest and smallest position</dt><dd>{{ k.retail_largest }} and {{ k.retail_smallest }}</dd></div>
         <div><dt>Positions smaller than one share</dt><dd>{{ k.retail_below_one }}</dd></div>
         <div><dt>Orders per year</dt><dd>about {{ k.retail_orders }}</dd></div>
         <div><dt>Turnover per year, one way</dt><dd>{{ k.turnover }}</dd></div>
-        <div><dt>Trading cost per year</dt><dd>about {{ k.retail_cost_usd }} &nbsp;·&nbsp; {{ k.cost_pa }}</dd></div>
+        <div><dt>Trading cost per year</dt><dd>about {{ k.retail_cost_usd }}, or {{ k.cost_pa }}</dd></div>
       </dl>
       <p class="small mt-s">Holdings of {{ k.last_rebalance }}, costs at {{ k.cost_bp }} basis points per dollar traded. The account is rebalanced at the end of {{ k.rule_trade_months }} and needs fractional shares. Every rebalance realises gains: in a taxable account part of them is taxed as short-term income, which the backtest does not model. A tax-advantaged account avoids this.</p>
     </div>

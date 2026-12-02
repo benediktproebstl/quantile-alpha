@@ -1,5 +1,5 @@
 /* Investor prospectus: light, flat and quiet.
-   White page, light-grey tiles with a hairline border, Inter with tabular figures,
+   White page, light-grey tiles with a hairline border, the typeface Inter,
    one green for gains and progress, one orange for risk and nothing else. */
 
 @page { size: A4; margin: 0; }
@@ -26,10 +26,6 @@ body {
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-
-/* Figures in tiles, tables, lists and footers are tabular, so that digits line up. Running text keeps the
-   typeface's normal figures (and its normal hyphen). */
-.kpi, table:not(.text) td, table.years th, .rows:not(.text) dd, .holding, .page-footer, .num { font-variant-numeric: tabular-nums; }
 
 /* ---------- page frame ---------- */
 
@@ -58,10 +54,6 @@ body {
 /* ---------- type ---------- */
 
 .eyebrow { font-size: 7.6pt; font-weight: 500; color: var(--grey); margin: 0 0 2.2mm; }
-.eyebrow::before {
-  content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
-  background: var(--green); margin-right: 5px; vertical-align: 1px;
-}
 
 h1 { font-size: 21pt; line-height: 1.13; font-weight: 700; letter-spacing: -0.024em; margin: 0 0 4mm; max-width: 150mm; text-wrap: balance; }
 h1.wide { max-width: none; }
@@ -123,10 +115,6 @@ a { color: inherit; text-decoration: none; }
 
 /* risk notices: the only place orange is used in the text */
 .risk h2, .risk h3 { color: var(--orange); }
-.risk h2::before, .risk h3::before {
-  content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--orange); margin-right: 5px; vertical-align: 1px;
-}
 .risk ul { margin: 0; padding: 0; list-style: none; }
 .risk li { padding: 1.3mm 0; border-bottom: 1px solid var(--rule); }
 .risk.compact li { padding: 1.05mm 0; font-size: 8pt; line-height: 1.42; }
@@ -210,7 +198,7 @@ td.barcell { width: 17mm; padding-top: 0 !important; padding-bottom: 0 !importan
 /* ---------- figures ---------- */
 
 figure { margin: 0; }
-figure svg { display: block; width: 100%; height: auto; font-variant-numeric: normal; }
+figure svg { display: block; width: 100%; height: auto; }
 figure h3 { margin-bottom: 1.4mm; }
 figcaption { font-size: 7.3pt; line-height: 1.45; color: var(--grey); margin-top: 1.4mm; }
 figcaption b { color: var(--ink); }
@@ -219,8 +207,6 @@ figcaption b { color: var(--ink); }
 
 .cover { display: flex; flex-direction: column; }
 .cover .top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; font-weight: 500; }
-.cover .mark { display: flex; align-items: center; gap: 2.4mm; }
-.cover .mark i { width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--green); display: block; }
 .pill {
   font-size: 7.2pt; font-weight: 500; color: var(--grey);
   border: 1px solid var(--rule); background: var(--tile); border-radius: 999px; padding: 1mm 3mm;
@@ -234,7 +220,7 @@ figcaption b { color: var(--ink); }
 .cover .rows dd { font-weight: 500; max-width: 118mm; }
 .cover .legal { margin-top: 4mm; }
 .members { display: grid; grid-template-columns: auto auto; column-gap: 9mm; row-gap: 1.1mm; justify-content: end; text-align: left; }
-.members i { font-style: normal; font-weight: 400; color: var(--grey); margin-left: 2mm; font-variant-numeric: tabular-nums; }
+.members i { font-style: normal; font-weight: 400; color: var(--grey); margin-left: 2mm; }
 .todo { color: var(--grey); font-weight: 400; font-style: italic; }
 
 /* ---------- small print on the last page ---------- */
@@ -249,3 +235,6 @@ figcaption b { color: var(--ink); }
 .shot.empty { display: flex; align-items: center; justify-content: center; color: var(--grey); font-size: 7pt; text-align: center; }
 .tracker { display: grid; grid-template-columns: 36mm 1fr; gap: 4mm; align-items: center; }
 .link { font-weight: 600; font-size: 8pt; line-height: 1.35; }
+
+/* plain glyphs, so every PDF text reader gets the numbers, brackets and minus signs */
+* { font-variant-numeric: normal !important; font-feature-settings: "calt" 0 !important; }
