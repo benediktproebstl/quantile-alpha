@@ -86,7 +86,7 @@ st.html(f"""
   .qa-change.up, .qa-up {{ color: {GREEN} !important; }}
   .qa-change.down, .qa-down {{ color: {ORANGE} !important; }}
   .qa-sub {{ color: {GREY}; font-size: 13px; margin-top: 6px; line-height: 1.45; }}
-  .qa-sub b {{ color: {INK}; font-weight: 600; }}
+  .qa-sub b {{ color: {INK}; font-weight: 600; white-space: nowrap; }}
 
   .qa-grid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }}
   .qa-card .qa-kpi {{ font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; margin: 7px 0 5px; }}
