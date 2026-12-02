@@ -38,7 +38,7 @@
       <div><dt>Group members</dt><dd>{% if d.members %}<div class="members">{% for m in d.members %}<span>{{ m.name }}{% if m.number %}<i>{{ m.number }}</i>{% endif %}</span>{% endfor %}</div>{% else %}{{ todo("to be completed by the group") }}{% endif %}</dd></div>
       <div><dt>Submission date</dt><dd>{% if d.submission_date %}{{ d.submission_date }}{% else %}{{ todo("to be completed by the group") }}{% endif %}</dd></div>
     </dl>
-    <p class="small legal">This document describes the backtest of an investment rule on historical data from {{ k.sample_first }} to {{ k.sample_last }}. It is a course assignment and not an offer or investment advice. No return is guaranteed, capital is at risk, and past performance is not a reliable guide to future performance.</p>
+    <p class="small legal">This document describes the backtest of an investment rule on historical data from {{ k.sample_first }} to {{ k.sample_last }}. It is a course assignment and neither an offer nor investment advice. No return is guaranteed, capital is at risk, and past performance is not a reliable guide to future performance.</p>
   </div>
 </section>
 
@@ -47,34 +47,34 @@
 <div class="page-body">
   <p class="eyebrow">At a glance</p>
   <h1>The strongest {{ k.rule_fraction }} of the S&amp;P&nbsp;500, held by a published rule.</h1>
-  <p class="lead">Quantile Alpha is a long-only portfolio of U.S. large-cap stocks. {{ k.rule_trades_per_year | capitalize }} a year it buys the {{ k.rule_fraction }} of the S&amp;P 500 with the strongest risk-adjusted price momentum and weights each stock by company size and momentum score. <b>The objective is long-term capital growth above an S&amp;P 500 index fund, after trading costs,</b> for investors who can carry full equity risk.</p>
+  <p class="lead">Quantile Alpha is a long-only portfolio of U.S. large-cap stocks. {{ k.rule_trades_per_year | capitalize }} a year it buys the {{ k.rule_fraction }} of the S&amp;P 500 with the strongest risk-adjusted price momentum and weights each stock by company size and momentum score. <b>The objective is long-term capital growth above the S&amp;P 500 index fund (SPY), after trading costs,</b> for investors who can carry full equity risk.</p>
 
   <div class="grid g4">
-    <div class="card kpi"><div class="label">Return per year, net</div><div class="value pos">{{ k.ret_s }}</div><div class="sub">index fund: {{ k.ret_spy }}</div></div>
+    <div class="card kpi"><div class="label">Average return a year</div><div class="value pos">{{ k.ret_s }}</div><div class="sub">index fund {{ k.ret_spy }}</div></div>
     <div class="card kpi"><div class="label">Lead over the index fund</div><div class="value pos">+{{ k.lead_pp }}</div><div class="sub">percentage points a year</div></div>
-    <div class="card kpi"><div class="label">$1 invested became</div><div class="value">${{ k.value_s }}</div><div class="sub">index fund: ${{ k.value_spy }}</div></div>
-    <div class="card kpi"><div class="label">Sharpe ratio</div><div class="value">{{ k.sharpe_s }}</div><div class="sub">index fund: {{ k.sharpe_spy }}</div></div>
+    <div class="card kpi"><div class="label">$1 invested became</div><div class="value">${{ k.value_s }}</div><div class="sub">index fund ${{ k.value_spy }}</div></div>
+    <div class="card kpi"><div class="label">Sharpe ratio</div><div class="value">{{ k.sharpe_s }}</div><div class="sub">index fund {{ k.sharpe_spy }}</div></div>
   </div>
-  <p class="small mt-s">Backtest from {{ k.sample_first }} to {{ k.sample_last }} ({{ k.n_months }} monthly returns), after {{ k.cost_bp }} basis points on every dollar traded, before taxes. The index fund is SPY with dividends reinvested; its returns are net of the fund&rsquo;s own fee. Every figure in this prospectus is produced by the accompanying notebook.</p>
+  <p class="small mt-s">Backtest from {{ k.sample_first }} to {{ k.sample_last }} ({{ k.n_months }} monthly returns), after trading costs (transaction costs) of {{ k.cost_bp }} basis points on every dollar traded, before taxes and before any management fee. The index fund is SPY with dividends reinvested, after its own fee of {{ k.ext_fee_spy }} a year (State Street, 2026). Every figure in this prospectus is produced by the accompanying notebook or quoted with its source.</p>
 
   <div class="grid g2 mt">
     <div>
       <h2>Who it is for</h2>
       <dl class="rows text">
-        <div><dt>Client</dt><dd>U.S. retail investor with USD as home currency</dd></div>
+        <div><dt>Client</dt><dd>U.S. retail investor, home currency USD</dd></div>
         <div><dt>Objective</dt><dd>Long-term growth above the index fund</dd></div>
-        <div><dt>Horizon</dt><dd>Ten years or more, no withdrawals planned</dd></div>
-        <div><dt>Attitude to risk</dt><dd>High: able to sit through a loss of a quarter of the portfolio and years behind the market</dd></div>
-        <div><dt>Role</dt><dd>A satellite next to a diversified core holding</dd></div>
+        <div><dt>Horizon</dt><dd>Ten years or more, no withdrawals</dd></div>
+        <div><dt>Attitude to risk</dt><dd>Very high. Able to hold through a fall of a third in this holding without selling</dd></div>
+        <div><dt>Role</dt><dd>A satellite of at most {{ k.sat_share }} of the equity allocation, next to an index-fund core (page 7)</dd></div>
       </dl>
     </div>
     <div>
       <h2>The portfolio</h2>
       <dl class="rows text">
-        <div><dt>Assets</dt><dd>About {{ k.holdings_avg }} S&amp;P 500 stocks, long only, in USD</dd></div>
-        <div><dt>Weights</dt><dd>Company size times momentum score, at most {{ k.weight_limit }} per stock when set</dd></div>
+        <div><dt>Assets</dt><dd>S&amp;P 500 stocks, {{ k.holdings_avg }} on average and {{ k.holdings_last }} at the last rebalance, long only, in USD</dd></div>
+        <div><dt>Weights</dt><dd>Company size times momentum score, limited to {{ k.weight_limit }} per stock when the weights are set</dd></div>
         <div><dt>Rebalancing</dt><dd>{{ k.rule_trades_per_year | capitalize }} a year, at the end of {{ k.rule_trade_months }}</dd></div>
-        <div><dt>Benchmark</dt><dd>S&amp;P 500 index fund (SPY)</dd></div>
+        <div><dt>Benchmark</dt><dd>The S&amp;P 500 index fund (SPY)</dd></div>
         <div><dt>Trading costs</dt><dd>{{ k.cost_bp }} basis points per dollar traded, {{ k.cost_pa }} a year</dd></div>
       </dl>
     </div>
@@ -83,21 +83,21 @@
   <div class="grid g2 mt">
     <div>
       <h2>Why these assets suit this client</h2>
-      <p>S&amp;P 500 stocks are the most liquid equities in the client&rsquo;s home market. They trade at tight spreads, are offered in fractional shares by every large U.S. retail broker, carry no currency risk for a USD investor, and are companies the client knows. The rule uses only public prices and share counts, so every holding can be checked line by line.</p>
+      <p>S&amp;P 500 stocks are the most liquid equities in the client&rsquo;s home market. They trade at tight spreads, are offered in fractional shares by most large U.S. retail brokers, carry no currency risk for a USD investor, and are companies the client knows. The rule uses only public data.</p>
     </div>
     <div>
       <h2>Who it is not for</h2>
-      <p>Anyone who needs the money within a few years, cannot tolerate a large temporary loss, would abandon the rule after a bad stretch, or has only a small amount to invest: the portfolio needs about {{ k.retail_positions }} positions and fractional shares (page 7).</p>
+      <p>Anyone who needs the money within a few years, cannot tolerate a large temporary loss, or would abandon the rule after a bad stretch. Held directly, the portfolio needs {{ k.retail_positions }} positions and fractional shares, so for most clients a fund on the same index is the simpler route (page 7).</p>
     </div>
   </div>
 
-  <div class="card risk cols mt">
+  <div class="card risk cols compact mt">
     <h2>Read this before investing</h2>
     <ul>
-      <li><b>Concentrated.</b> About {{ k.holdings_avg }} stocks are held, but the ten largest carry {{ k.top10_avg }} of the portfolio on average. When a few very large companies fall, the portfolio falls with them.</li>
-      <li><b>Not proven.</b> The lead is within what chance can produce in {{ k.n_years }} years (t-statistic of alpha: {{ k.alpha_t }}), and {{ k.late_share }} of it was earned in 2024 and 2025.</li>
-      <li><b>Not steady.</b> The portfolio was behind the index fund in {{ k.years_behind }} of {{ k.n_years }} calendar years, by up to {{ k.worst_gap }} points in a single year, and once lost {{ k.mdd_s | replace("−", "") }} from peak to trough.</li>
-      <li><b>No guarantee.</b> Capital is not protected and no return is promised. Past performance is not a reliable guide to future performance.</li>
+      <li><b>Concentrated.</b> The portfolio holds {{ k.holdings_avg }} stocks on average, but their weights make it as concentrated as {{ k.holdings_eff }} equal positions, against {{ k.holdings_eff_uni }} for the cap-weighted universe. The ten largest carry {{ k.top10_avg }} on average.</li>
+      <li><b>Deeper falls are possible.</b> S&amp;P&rsquo;s history of the index since March 1995, back-tested before its launch in {{ k.ext_index_launch }}, shows {{ k.ext_index_return }} a year against {{ k.ext_sp500_return }} for the S&amp;P 500, and a fall of {{ k.ext_index_fall }} after 2000, against {{ k.ext_sp500_fall }} (S&amp;P Dow Jones Indices, 2026b). Our simulation puts the chance of a fall of more than 30% within ten years at {{ k.mc_dd30 }}.</li>
+      <li><b>Unproven.</b> The lead is within what chance can produce in {{ k.n_years }} years (t-statistic of alpha {{ k.alpha_t }}), and almost all of it was earned in 2024 and 2025.</li>
+      <li><b>Unsteady.</b> The portfolio was behind the index fund in {{ k.years_behind }} of {{ k.n_years }} calendar years, by up to {{ k.worst_gap }} points in a single year, and once lost {{ k.mdd_s | replace("−", "") }} from peak to trough.</li>
     </ul>
   </div>
 </div>
@@ -108,44 +108,43 @@
 <section class="page" data-page="2">
 <div class="page-body">
   <p class="eyebrow">Investment strategy</p>
-  <h1>One rule, four steps, two trading days a year.</h1>
-  <p class="lead">The portfolio applies the published construction rules of the S&amp;P 500 Momentum index to the members of the S&amp;P 500. Nothing is left to judgement: the same data always give the same portfolio.</p>
+  <h1 class="wide">A published rule decides every trade.</h1>
+  <p class="lead">The portfolio applies the published construction rules of the S&amp;P 500 Momentum index (S&amp;P Dow Jones Indices, 2026a), so the same data always give the same portfolio.</p>
 
-  <div class="grid g-wide-left">
+  <div class="grid g-wide-left" style="align-items: start">
     <div>
       <h2>The allocation rule</h2>
-      <div class="step"><div class="n">1</div><div><h3>Score every index member</h3><p>The price change over {{ k.rule_lookback }} months, leaving out the most recent month, divided by the volatility of the stock&rsquo;s daily price changes. Scores are standardised across the index and capped at &plusmn;{{ k.rule_winsor }}.</p></div></div>
-      <div class="step"><div class="n">2</div><div><h3>Select the best {{ k.rule_fraction }}</h3><p>About {{ k.holdings_avg }} stocks. A {{ k.rule_buffer }} buffer favours stocks already held: a holding stays while it ranks within 1.2 times the target number, which avoids trades over small changes in rank.</p></div></div>
-      <div class="step"><div class="n">3</div><div><h3>Weight by size and score</h3><p>Each stock&rsquo;s weight is its market value times its momentum score. When the weights are set, no stock may exceed {{ k.weight_limit }} of the portfolio or {{ k.rule_cap_multiple }} times its market-value weight.</p></div></div>
-      <div class="step"><div class="n">4</div><div><h3>Trade {{ k.rule_trades_per_year }} a year</h3><p>Scores and weights are fixed at the end of {{ k.rule_reference_months }} and traded one month later, at the last close of {{ k.rule_trade_months }}. In between nothing is traded and the weights drift with prices.</p></div></div>
-      <p class="small mt-s">Always fully invested in USD. No leverage, no short positions, no derivatives and no market timing. Dividends are reinvested.</p>
+      <div class="step"><div class="n">1</div><div><h3>Score every index member</h3><p>The price change over {{ k.rule_lookback }} months, leaving out the most recent month, divided by the volatility of the stock&rsquo;s daily price changes. Scores are standardised across the index (<i>z</i>), capped at &plusmn;{{ k.rule_winsor }}, and turned into a positive momentum score, 1 + <i>z</i>, or 1 / (1 &minus; <i>z</i>) for a negative <i>z</i>.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Select the best {{ k.rule_fraction }}</h3><p>{{ k.holdings_avg }} stocks on average and {{ k.holdings_last }} at the last rebalance. A {{ k.rule_buffer }} buffer favours stocks already held, which stay while they rank within 1.2 times the target number (S&amp;P Dow Jones Indices, 2026a, page 7).</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Weight by size and score</h3><p>Each stock&rsquo;s weight is its market value times its momentum score, so a stock with <i>z</i> = 1 gets twice the weight per dollar of market value of an average stock. When the weights are set, no stock may exceed {{ k.weight_limit }} of the portfolio or {{ k.rule_cap_multiple }} times its weight by market value alone among the selected stocks.</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>Trade {{ k.rule_trades_per_year }} a year</h3><p>Scores and weights are fixed at the end of {{ k.rule_reference_months }} and traded one month later, at the last close of {{ k.rule_trade_months }}. In between nothing is traded, and the weights drift with prices.</p></div></div>
+      <p class="small mt-s">Always fully invested in USD. No leverage, no short positions, no derivatives, and no market timing. Dividends are reinvested.</p>
+      <p class="small">We depart from the index in four points. The first purchase is on {{ k.first_trade }} (reference date {{ k.first_reference }}), because share counts start in October 2015. Trades are at the last close of {{ k.rule_trade_months }} instead of after the third Friday. Market values use total shares instead of free-float shares, and the portfolio holds a {{ k.rule_fraction }} of the stocks with data, {{ k.holdings_min }} to {{ k.holdings_max }}. Before trading costs, the result stays within {{ k.spmo_gap_pp }} points a year of the real fund (page 5).</p>
+
+      <h2 class="mt">Why momentum</h2>
+      <p>Stocks that outperformed over the past three to twelve months have, on average, continued to outperform in the following months (Jegadeesh and Titman, 1993), in many countries and asset classes (Asness, Moskowitz, and Pedersen, 2013). The return may be a reward for rare, sharp losses when markets rebound (Daniel and Moskowitz, 2016). Our evidence supports momentum among the largest companies, rewarded mainly in 2024 and 2025. Across all stocks we find no such effect (page 5).</p>
     </div>
 
-    <div class="card">
-      <h2>Largest holdings</h2>
-      <p class="small" style="margin-bottom:2.4mm">After the rebalance of {{ k.last_rebalance }}</p>
-      {% for h in top10 %}
-      <div class="holding">
-        <div class="line"><span><span class="rank">{{ loop.index }}</span>{{ h.name }}</span><span class="w">{{ h.weight }}</span></div>
-        <div class="bar"><i style="width: {{ h.width }}%"></i></div>
+    <div>
+      <div class="card">
+        <h2>Largest positions</h2>
+        <p class="small" style="margin-bottom:2.4mm">After the rebalance of {{ k.last_rebalance }}</p>
+        {% for h in top10 %}
+        <div class="holding tight">
+          <div class="line"><span><span class="rank">{{ loop.index }}</span>{{ h.name }}</span><span class="w">{{ h.weight }}</span></div>
+          <div class="bar"><i style="width: {{ h.width }}%"></i></div>
+        </div>
+        {% endfor %}
+        <dl class="rows" style="margin-top:2.6mm">
+          <div><dt>Positions</dt><dd>{{ k.holdings_last }}</dd></div>
+          <div><dt>Ten largest together</dt><dd>{{ k.top10_last }}</dd></div>
+        </dl>
+        <p class="small mt-s">Weights are limited to {{ k.weight_limit }} on the reference date, {{ k.last_reference }}. Prices then move them until the trade on {{ k.last_rebalance }}, which is why {{ k.top1_name }} holds {{ k.top1_weight }} here. Between rebalances the weights keep moving with prices, and during the sample the largest position reached {{ k.max_weight_reached }}.</p>
       </div>
-      {% endfor %}
-      <dl class="rows" style="margin-top:2.6mm">
-        <div><dt>Holdings</dt><dd>{{ k.holdings_last }}</dd></div>
-        <div><dt>Ten largest together</dt><dd>{{ k.top10_last }}</dd></div>
-      </dl>
-    </div>
-  </div>
 
-  <div class="grid g2 mt">
-    <div>
-      <h2>Why momentum</h2>
-      <p>Stocks that outperformed over the past three to twelve months have, on average, continued to outperform in the following months (Jegadeesh and Titman, 1993), a pattern found in many countries and asset classes (Asness, Moskowitz and Pedersen, 2013). Investors may absorb news only gradually (Hong and Stein, 1999), or the return may be a reward for rare, sharp losses (Daniel and Moskowitz, 2016); neither explanation is settled. The most recent month is left out because very recent winners tend to reverse (Jegadeesh, 1990). Dividing by volatility favours stocks that rose steadily over stocks that jumped.</p>
-    </div>
-    <div>
-      <h2>Why this rule</h2>
-      <p><b>Its parameters are the index provider&rsquo;s, not ours:</b> twelve months, one month skipped, the best fifth, a {{ k.weight_limit }} limit, two rebalances a year. <b>Weighting by size keeps it cheap to run:</b> the largest positions are the most liquid stocks, and trading costs take {{ k.cost_pa }} a year. <b>And it can be checked against real money:</b> a fund has tracked the same index since 2015, which lets the backtest be compared with a real portfolio (page 5).</p>
-      <p>Because weights follow company size, a few very large companies make up a large part of the portfolio. That is this strategy&rsquo;s main specific risk (page 6).</p>
+      <h2 class="mt">Why this rule</h2>
+      <p><b>Taking published rules is deliberate.</b> S&amp;P fixed them when it launched the index in {{ k.ext_index_launch }}, before our sample, so they cannot have been fitted to it, and a real fund lets the backtest be checked (page 5). We chose this rule set after seeing that the index had beaten the S&amp;P 500 over these years, so the backtest is in-sample for that choice. S&amp;P&rsquo;s parameters were not tuned to our data, but equal weights on the same selection earned {{ k.sens_equal }} a year, less than the index fund.</p>
+      <p><b>Weighting by size keeps the rule cheap to run,</b> at trading costs of {{ k.cost_pa }} a year. It also puts a large part of the portfolio into a few very large companies, the strategy&rsquo;s main specific risk (page 6).</p>
     </div>
   </div>
 </div>
@@ -161,42 +160,41 @@
   <table class="text">
     <thead><tr><th>Source</th><th>Data</th><th>Sample and frequency</th><th>Adjustments</th></tr></thead>
     <tbody>
-      <tr><td>Yahoo Finance</td><td>Prices of S&amp;P 500 members, of the index fund SPY and of the momentum fund SPMO; shares outstanding</td><td>Daily, {{ k.data_from }} to {{ k.sample_last }}; returns are measured from month-end to month-end</td><td>Returns from prices adjusted for dividends and splits. Market value from the unadjusted close times shares outstanding. Spin-offs that Yahoo counts twice are corrected.</td></tr>
-      <tr><td>FRED</td><td>3-month Treasury yield (DGS3MO); NBER recession indicator (USREC)</td><td>Daily yield; monthly indicator from {{ k.mc_regime_from }}</td><td>The annual yield <i>y</i> becomes a monthly return, (1 + <i>y</i>)<sup>1/12</sup> &minus; 1, using the last yield published before the month began.</td></tr>
-      <tr><td>Wikipedia</td><td>Dates on which companies joined and left the S&amp;P 500</td><td>Two pinned page revisions, read through the MediaWiki API</td><td>Rebuilt into the index membership on every date: a stock can be selected only while it was a member.</td></tr>
-      <tr><td>S&amp;P Dow Jones Indices</td><td>Methodology of the S&amp;P Momentum indices</td><td>Edition of November 2026</td><td>Rules only, no data.</td></tr>
+      <tr><td>Yahoo Finance</td><td>Prices of S&amp;P 500 members, of the index fund SPY, and of the momentum fund SPMO, and shares outstanding</td><td>Daily, {{ k.data_from }} to {{ k.sample_last }}. Returns run from month-end to month-end</td><td>Returns from prices adjusted for dividends and splits. Market value from the unadjusted close times shares outstanding. Spin-offs that Yahoo counts twice are corrected.</td></tr>
+      <tr><td>FRED</td><td>3-month Treasury yield (DGS3MO) and NBER recession indicator (USREC)</td><td>Daily yield, and monthly indicator from {{ k.mc_regime_from }}</td><td>The annual yield <i>y</i> becomes a monthly return, <span class="nowrap">(1 + <i>y</i>)<sup>1/12</sup> &minus; 1</span>. The yield used is the last one published before the month began.</td></tr>
+      <tr><td>Wikipedia</td><td>Dates on which companies joined and left the S&amp;P 500, a free record that neither Yahoo nor FRED offers</td><td>Two pinned page revisions, read through the MediaWiki API</td><td>Rebuilt into the index membership on every date. The rebuilt index has {{ k.index_size_min }} to {{ k.index_size_max }} members on every date, and {{ k.membership_agreement }} of today&rsquo;s members match a second table.</td></tr>
     </tbody>
   </table>
-  <p class="small mt-s">Sample of the backtest: {{ k.sample_first }} to {{ k.sample_last }}, {{ k.n_months }} monthly returns in USD. The start is set by the data: Yahoo Finance reports share counts, which the weights need, from October 2015. Data retrieved on {{ k.data_retrieved }}.</p>
+  <p class="small mt-s">The rules come from the methodology of the S&amp;P Momentum indices, edition of November 2026 (S&amp;P Dow Jones Indices, 2026a), and the factor returns for the regression on page 5 from the Kenneth R. French Data Library (French, 2026). The backtest covers {{ k.sample_first }} to {{ k.sample_last }}, {{ k.n_months }} monthly returns in USD. It starts when Yahoo Finance begins to report share counts, which the weights need (October 2015), and it ends in {{ k.sample_last }} to give ten full calendar years. After it, from {{ k.after_first }} to {{ k.after_last }}, the rule returned {{ k.after_s }}, the real fund {{ k.after_fund }}, and the index fund {{ k.after_spy }} (cumulative). Data retrieved on {{ k.data_retrieved }}.</p>
 
-  <h2 class="mt">No look-ahead bias: every decision uses only data known on the day</h2>
+  <h2 class="mt">No look-ahead in the trading decisions</h2>
   <div class="timeline">
-    <div><div class="when">End of {{ k.rule_reference_months }}</div><h3>Reference date</h3><p>Scores, market values and target weights are fixed from data up to this day.</p></div>
-    <div><div class="when">End of {{ k.rule_trade_months }}</div><h3>Trade date</h3><p>Orders are filled at the closing price. Every dollar bought or sold costs {{ k.cost_bp }} basis points, the first purchase included.</p></div>
-    <div><div class="when">The following six months</div><h3>Holding period</h3><p>The new holdings earn returns from the month after the trade. Weights drift with prices until the next trade.</p></div>
+    <div><div class="when">End of {{ k.rule_reference_months }}</div><h3>Reference date</h3><p>Scores, market values, and target weights are fixed from data up to this day.</p></div>
+    <div><div class="when">End of {{ k.rule_trade_months }}</div><h3>Trade date</h3><p>Orders are filled at the closing price. Every dollar traded costs {{ k.cost_bp }} basis points, the first purchase included.</p></div>
+    <div><div class="when">The following six months</div><h3>Holding period</h3><p>The new positions earn returns from the month after the trade. Weights drift with prices until the next trade.</p></div>
   </div>
+  <p class="small mt-s">Share counts are the exception in three places. At the first purchase, a count from up to {{ k.carry_back_days }} days later is used for {{ k.first_carried_share }} of the stocks ({{ k.first_carried_value }} of the market value), because Yahoo&rsquo;s counts start in October 2015. Leaving these stocks out changes the return by {{ k.sens_nocarry_pp }} points a year. The last count before a gap in Yahoo&rsquo;s reporting (2017 to 2018) is left out, and keeping it changes the return by {{ k.sens_edge_pp }} points. Near a split, a count is read in the unit that fits the stock&rsquo;s other counts.</p>
 
-  <div class="grid g-wide-left mt">
+  <div class="grid mt" style="grid-template-columns: 1.45fr 1fr">
     <div class="card">
       <h2>How the measures are calculated</h2>
       <table class="text">
         <tbody>
-          <tr><td>Returns</td><td>Monthly simple returns after trading costs, dividends reinvested</td></tr>
-          <tr><td>Average return</td><td>12 &times; mean monthly return (arithmetic)</td></tr>
+                    <tr><td>Average return</td><td>12 &times; mean of the monthly simple returns after trading costs. Compounded, the strategy earned {{ k.cagr_s }} a year and the index fund {{ k.cagr_spy }}</td></tr>
           <tr><td>Volatility</td><td>&radic;12 &times; standard deviation of monthly returns</td></tr>
-          <tr><td>Sharpe ratio</td><td>&radic;12 &times; mean of the return above the risk-free rate, divided by its standard deviation</td></tr>
-          <tr><td>Alpha and beta</td><td>Regression of the strategy&rsquo;s excess return on SPY&rsquo;s excess return. Alpha is multiplied by 12; <b>beta is not annualised</b></td></tr>
-          <tr><td>Information ratio</td><td>Annual return difference to SPY divided by the tracking error, the annualised standard deviation of that difference</td></tr>
-          <tr><td>Significance</td><td>Newey&ndash;West standard errors</td></tr>
+          <tr><td>Risk-free rate</td><td>3-month Treasury bill (FRED, DGS3MO), {{ k.rf_avg }} a year on average</td></tr>
+          <tr><td>Sharpe ratio</td><td>&radic;12 &times; mean return above the risk-free rate, divided by its standard deviation</td></tr>
+          <tr><td>Alpha and beta</td><td>Regression of the strategy&rsquo;s excess return on the index fund&rsquo;s, with Newey&ndash;West standard errors (Newey and West, 1987). Alpha is multiplied by 12. <b>Beta is not annualised</b></td></tr>
+          <tr><td>Information ratio</td><td>Lead over the index fund divided by the tracking error, the annualised standard deviation of the return differences</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="card risk">
+    <div class="card risk compact">
       <h2>Limits of the data</h2>
       <ul>
-        <li><b>Survivorship bias.</b> Yahoo Finance no longer carries most companies that were acquired or went bankrupt. At the first purchase {{ k.coverage_first }} of the index members could be ranked, at the last {{ k.coverage_last }}. The remaining stocks are survivors, which flatters stock portfolios: by about {{ k.bias_pp }} points a year, measured on the whole universe. SPY is not affected.</li>
-        <li><b>Approximate market values.</b> Share counts are total shares, not the free float the index uses.</li>
-        <li><b>Checks.</b> {{ k.tests }} automated tests and {{ k.checks }} checks of the results pass. {{ k.gates_passed }} of {{ k.gates_total }} data-quality gates are met; the others fail because of the missing companies and the share counts at the first purchase.</li>
+        <li><b>Survivorship bias.</b> Yahoo Finance no longer carries most companies that were acquired or went bankrupt. At the first purchase {{ k.coverage_first }} of the index members could be ranked, at the last {{ k.coverage_last }}. Survivors flatter stock portfolios (Brown et al., 1992) by about {{ k.bias_pp }} points a year, measured on the whole index. For the strategy itself the real fund is the better guide, and before costs the two differ by only {{ k.spmo_gap_pp }} points a year.</li>
+        <li><b>Approximate market values.</b> Share counts are total shares, while the index uses the free float.</li>
+        <li><b>Checks.</b> {{ k.tests }} automated tests and {{ k.checks }} checks of the results pass. {{ k.gates_passed }} of {{ k.gates_total }} data-quality gates are met, and the others fail because of the missing companies and the share counts at the first purchase.</li>
       </ul>
     </div>
   </div>
@@ -212,32 +210,33 @@
 
   <figure>
     {{ fig.cumulative }}
-    <figcaption>Value of $1 invested on {{ k.first_trade }}, month by month, after trading costs. All series start at 1. The cap-weighted universe holds every index member that can be ranked, by market value, on the same calendar and at the same costs: it shows what the data deliver without the momentum rule.</figcaption>
+    <figcaption>Value of $1 invested on {{ k.first_trade }}, after trading costs. All series start at 1. The index fund (SPY) is the benchmark because it is what the client would hold instead, and the strategy picks only from its members. The green line is the real fund on the same index (SPMO). The cap-weighted universe holds every index member that can be ranked, by market value.</figcaption>
   </figure>
 
   <table class="mt perf">
-    <thead><tr><th>{{ k.sample_first }} to {{ k.sample_last }}</th><th class="strong">Quantile Alpha</th><th>S&amp;P 500 index fund (SPY)</th><th>Cap-weighted universe</th></tr></thead>
+    <thead><tr><th>{{ k.sample_first }} to {{ k.sample_last }}</th><th class="strong">Quantile Alpha</th><th>Index fund (SPY)</th><th>Cap-weighted universe</th></tr></thead>
     <tbody>
-      <tr><td>Average return per year</td><td class="strong pos">{{ k.ret_s }}</td><td>{{ k.ret_spy }}</td><td>{{ k.ret_uni }}</td></tr>
-      <tr><td>Volatility per year</td><td class="strong">{{ k.vol_s }}</td><td>{{ k.vol_spy }}</td><td>{{ k.vol_uni }}</td></tr>
+      <tr><td>Average return a year</td><td class="strong pos">{{ k.ret_s }}</td><td>{{ k.ret_spy }}</td><td>{{ k.ret_uni }}</td></tr>
+      <tr><td>Volatility a year</td><td class="strong">{{ k.vol_s }}</td><td>{{ k.vol_spy }}</td><td>{{ k.vol_uni }}</td></tr>
       <tr><td>Sharpe ratio</td><td class="strong">{{ k.sharpe_s }}</td><td>{{ k.sharpe_spy }}</td><td>{{ k.sharpe_uni }}</td></tr>
-      <tr><td>Alpha per year against SPY</td><td class="strong pos">{{ k.alpha_s }}</td><td>&ndash;</td><td>{{ k.alpha_uni }}</td></tr>
-      <tr><td>Beta against SPY <span class="muted">(not annualised)</span></td><td class="strong">{{ k.beta_s }}</td><td>1.00</td><td>{{ k.beta_uni }}</td></tr>
-      <tr><td>Information ratio against SPY</td><td class="strong">{{ k.ir_s }}</td><td>&ndash;</td><td>{{ k.ir_uni }}</td></tr>
+      <tr><td>Alpha a year against the index fund</td><td class="strong pos">{{ k.alpha_s }}</td><td>n/a</td><td>{{ k.alpha_uni }}</td></tr>
+      <tr><td>Beta against the index fund <span class="muted">(not annualised)</span></td><td class="strong">{{ k.beta_s }}</td><td>1.00</td><td>{{ k.beta_uni }}</td></tr>
+      <tr><td>Information ratio against the index fund</td><td class="strong">{{ k.ir_s }}</td><td>n/a</td><td>{{ k.ir_uni }}</td></tr>
       <tr><td>Maximum drawdown</td><td class="strong">{{ k.mdd_s }}</td><td>{{ k.mdd_spy }}</td><td>{{ k.mdd_uni }}</td></tr>
     </tbody>
   </table>
 
   <h2 class="mt">What each measure means for the client</h2>
-  <div class="grid g2" style="gap: 2.4mm 6mm">
-    <p><b>Average return {{ k.ret_s }}.</b> In an average year the portfolio returned {{ k.lead_pp }} points more than the index fund, after trading costs. Compounded, $10,000 grew to {{ k.usd10k_s }} instead of {{ k.usd10k_spy }}.</p>
-    <p><b>Volatility {{ k.vol_s }}.</b> A typical year deviates from the average by about {{ k.vol_s_pts }} points, up or down. The ride was a little rougher than the index fund&rsquo;s ({{ k.vol_spy }}).</p>
-    <p><b>Sharpe ratio {{ k.sharpe_s }}.</b> For every point of volatility the portfolio earned {{ k.sharpe_s }} points above Treasury bills, the index fund {{ k.sharpe_spy }}. The extra return more than paid for the extra risk.</p>
-    <p><b>Beta {{ k.beta_s }}.</b> When the index fund moved 1%, the portfolio moved {{ k.beta_s }}% on average. This is a full equity investment: it gives no protection when the market falls.</p>
-    <p><b>Alpha {{ k.alpha_s }} per year.</b> The return that market exposure does not explain. It is an estimate with a wide margin: its 95% confidence interval runs from {{ k.alpha_ci_low }} to {{ k.alpha_ci_high }} (t&nbsp;=&nbsp;{{ k.alpha_t }}), so it cannot be told apart from zero statistically.</p>
-    <p><b>Information ratio {{ k.ir_s }}.</b> The lead of {{ k.lead_pp }} points came with a tracking error of {{ k.te_s }}: in a single year the portfolio can easily be several points ahead of or behind the index. The lead needs many years to show.</p>
+  <div class="grid g2 dense" style="gap: 1.8mm 6mm">
+    <p><b>Average return {{ k.ret_s }}.</b> In an average year the portfolio returned {{ k.lead_pp }} points more than the index fund, after trading costs. Compounded, $10,000 grew to {{ k.usd10k_s }} against {{ k.usd10k_spy }}.</p>
+    <p><b>Volatility {{ k.vol_s }}.</b> In about two years out of three the return should lie within {{ k.vol_s_pts }} points of the average, between about {{ k.band_low }} and {{ k.band_high }}, and {{ k.years_in_band }} of the {{ k.n_years }} calendar years did. Volatility was slightly higher than the index fund&rsquo;s {{ k.vol_spy }}.</p>
+    <p><b>Sharpe ratio {{ k.sharpe_s }}.</b> The portfolio earned {{ k.sharpe_s }} points above Treasury bills per point of volatility, the index fund {{ k.sharpe_spy }}. The difference of {{ k.sharpe_diff }} is within chance. Resampling the decade gives a 95% interval from {{ k.sharpe_boot_low }} to {{ k.sharpe_boot_high }}, and {{ k.sharpe_boot_below }} of the resamples fall below zero.</p>
+    <p><b>Beta {{ k.beta_s }}.</b> When the index fund moved 1%, the portfolio moved {{ k.beta_s }}% on average. Its 95% interval, {{ k.beta_ci_low }} to {{ k.beta_ci_high }}, includes 1, and the market explains {{ k.r_squared_pct }} of the portfolio&rsquo;s monthly moves (R&sup2;). This is a full equity investment.</p>
+    <p><b>Alpha {{ k.alpha_s }} a year.</b> The return that market exposure does not explain. It is larger than the lead because the portfolio carried slightly less market risk. The market explains {{ k.beta_s_3 }} &times; {{ k.excess_spy_pts_2 }} = {{ k.market_part_pts_2 }} of its {{ k.excess_s_pts_2 }} points above Treasury bills, which leaves {{ k.alpha_s_pts_2 }}. The 95% interval runs from {{ k.alpha_ci_low }} to {{ k.alpha_ci_high }} (t&nbsp;=&nbsp;{{ k.alpha_t }}), so alpha cannot be told apart from zero.</p>
+    <p><b>Information ratio {{ k.ir_s }}.</b> Two definitions are common. We use the lead over the index fund divided by the tracking error ({{ k.te_s }}), because the client&rsquo;s alternative is the index fund. The other, alpha divided by residual volatility (Grinold and Kahn, 2000), is {{ k.appraisal }}. At {{ k.ir_s }}, about {{ k.years_needed }} years of data would be needed before a lead of this size is statistically clear.</p>
+    <p><b>Cap-weighted universe.</b> Its information ratio is higher only because it barely moves away from the index fund (tracking error {{ k.te_uni }}). Its lead of {{ k.lead_uni_pp }} points and its alpha of {{ k.alpha_uni }} measure the survivorship advantage of our data (page 3).</p>
+    <p><b>Maximum drawdown {{ k.mdd_s }}.</b> From {{ k.dd_peak }} to {{ k.dd_trough }} the portfolio lost {{ k.mdd_s | replace("−", "") }} (index fund {{ k.mdd_spy | replace("−", "") }}). It regained its previous high in {{ k.dd_recovered }}, {{ k.dd_months }} months after the peak. A client must be able to wait that long.</p>
   </div>
-  <p style="margin-top: 2.4mm"><b>Maximum drawdown {{ k.mdd_s }}.</b> From {{ k.dd_peak }} to {{ k.dd_trough }} the portfolio lost {{ k.mdd_s | replace("−", "") }}, about as much as the index fund at its worst ({{ k.mdd_spy | replace("−", "") }}). The previous high was regained in {{ k.dd_recovered }}, {{ k.dd_months }} months after the peak. A client must be able to wait that long without selling.</p>
 </div>
 {{ footer(4) }}
 </section>
@@ -246,18 +245,18 @@
 <section class="page" data-page="5">
 <div class="page-body">
   <p class="eyebrow">Evidence</p>
-  <h1>Is the result believable, and where does it come from?</h1>
+  <h1 class="wide">A real fund earned the same return.</h1>
 
   <div class="grid g2">
     <figure>
       <h3>Lead over the index fund by calendar year</h3>
       {{ fig.years }}
-      <figcaption>Strategy minus SPY, percentage points. <b>Ahead in {{ k.years_ahead }} of {{ k.n_years }} years</b> and in {{ k.months_ahead }} of all months. Best year {{ k.best_gap_year }} (+{{ k.best_gap }}), worst {{ k.worst_gap_year }} (&minus;{{ k.worst_gap }}).</figcaption>
+      <figcaption>Strategy minus index fund, percentage points, computed from unrounded values. <b>Ahead in {{ k.years_ahead }} of {{ k.n_years }} years</b> and in {{ k.months_ahead }} of all months. Best year {{ k.best_gap_year }} (+{{ k.best_gap }}), worst {{ k.worst_gap_year }} (&minus;{{ k.worst_gap }}). From 2016 to 2023 the strategy earned {{ k.ret_s_to2023 }} a year against {{ k.ret_spy_to2023 }}.</figcaption>
     </figure>
     <figure>
-      <h3>Return per year by momentum score group</h3>
+      <h3>Average return a year by momentum score group</h3>
       {{ fig.groups }}
-      <figcaption>The index sorted into five groups by score, each weighted like the strategy. <b>Only the top group stands out.</b> The gap between the top and the bottom group, {{ k.spread_pp }} points a year, has a t-statistic of {{ k.spread_t }}.</figcaption>
+      <figcaption>The index sorted into five groups by score, each weighted like the strategy. <b>Returns do not rise from Q1 to Q4</b>, and across all stocks a higher score did not predict a higher return the next month (t&nbsp;=&nbsp;{{ k.slope_t }}). The gap between Q5 and Q1, {{ k.spread_pp }} points a year, has a <span class="nowrap">t-statistic</span> of {{ k.spread_t }}. Q1 also carries more market risk (beta {{ k.q1_beta }} against {{ k.q5_beta }} for Q5).</figcaption>
     </figure>
   </div>
 
@@ -265,7 +264,7 @@
     <thead><tr><th>Return by calendar year</th>{% for y in years %}<th>{{ y.year }}</th>{% endfor %}</tr></thead>
     <tbody>
       <tr><td class="strong">Quantile Alpha</td>{% for y in years %}<td class="strong">{{ y.s }}</td>{% endfor %}</tr>
-      <tr><td>S&amp;P 500 index fund (SPY)</td>{% for y in years %}<td>{{ y.spy }}</td>{% endfor %}</tr>
+      <tr><td>Index fund (SPY)</td>{% for y in years %}<td>{{ y.spy }}</td>{% endfor %}</tr>
     </tbody>
   </table>
 
@@ -273,58 +272,58 @@
     <div class="card">
       <h2>Check against real money</h2>
       <div class="kpi compact"><div class="value">{{ k.spmo_backtest }} <span class="muted" style="font-weight:500">vs</span> {{ k.spmo_fund }}</div><div class="sub">backtest before costs vs the real fund, a year</div></div>
-      <p class="mt-s">The fund SPMO has tracked the same index with real money since 2015. Its monthly returns and the backtest&rsquo;s have a correlation of {{ k.spmo_corr }}. The fund has none of the backtest&rsquo;s data problems, so it is the stronger evidence that the rule earned this return.</p>
+      <p class="mt-s">SPMO has tracked the index with real money since October 2015 (Invesco, 2025). Monthly returns correlate at {{ k.spmo_corr }}, and the fund has none of the backtest&rsquo;s data problems.</p>
     </div>
     <div class="card">
       <h2>When the lead was earned</h2>
       <div class="kpi compact"><div class="value">{{ k.late_share }}</div><div class="sub">of the lead came in 2024 and 2025</div></div>
-      <p class="mt-s">At the end of 2023 a dollar in the strategy was worth {{ k.lead_2023 }} more than a dollar in the index fund; at the end of 2025, {{ k.lead_end }} more. Over rolling twelve-month windows the strategy was ahead {{ k.rolling12_ahead }} of the time.</p>
+      <p class="mt-s">Measured on the log of the ratio of the two values. The strategy&rsquo;s value was {{ k.lead_2023 }} above the index fund&rsquo;s at the end of 2023 and {{ k.lead_end }} above it at the end of 2025.</p>
     </div>
     <div class="card">
       <h2>What the lead depends on</h2>
       <div class="kpi compact"><div class="value">{{ k.sens_equal }}</div><div class="sub">a year with equal weights, {{ k.sens_equal_vs_spy }} vs the index fund</div></div>
-      <p class="mt-s">The same stocks held in equal amounts trailed the index fund. The lead depends on weighting by size: the score pointed, among the largest companies, to those that went on to do best.</p>
+      <p class="mt-s">The same stocks in equal amounts trailed the index fund. Weights by size alone earn {{ k.sens_cap }} a year, and the score adds {{ k.score_adds_pp }} points.</p>
     </div>
   </div>
 
   <div class="grid g2 mt">
+    <figure>
+      <h3>Average return, volatility, and Sharpe ratio</h3>
+      {{ fig.risk }}
+      <figcaption>Each point shows a portfolio&rsquo;s volatility and average return. The lines start at the Treasury-bill return, so their slopes are the Sharpe ratios. The strategy, the real fund, and Q5 lie together.</figcaption>
+    </figure>
     <div>
-      <h2>How much could be chance?</h2>
-      <p>Ten years is a short sample. Resampling the {{ k.n_months }} months in blocks gives a 95% interval for the lead from {{ k.boot_low }} to {{ k.boot_high }} points a year, and {{ k.boot_below }} of the resampled decades end behind the index fund. The sign of the lead is therefore likely, not established.</p>
-    </div>
-    <div>
-      <h2>Skill or a rising market?</h2>
-      <p>Drawing the same number of stocks at random {{ k.random_n }} times, with the same calendar, size weighting and limits, the strategy ranks at the {{ k.random_pctile }}th percentile before costs. Choosing by score beat choosing at random, but the result rests on few companies and few years.</p>
+      <h2>Chance, random portfolios, and known factors</h2>
+      <p>Ten years is a short sample. Resampling the {{ k.n_months }} months in blocks (K&uuml;nsch, 1989) gives a 95% interval for the lead from {{ k.boot_low }} to {{ k.boot_high }} points a year, and {{ k.boot_below }} of the resampled decades end behind the index fund. The strategy ranks at the {{ k.random_pctile }}th percentile of {{ k.random_n }} random portfolios under the same rules, but those earned {{ k.random_mean }} a year on average, less than the index fund, because a random fifth of the stocks misses most of the largest companies. On the four factors of Carhart (1997), the strategy loads on momentum with {{ k.ff_mom }} (t&nbsp;=&nbsp;{{ k.ff_mom_t }}), and the alpha falls from {{ k.alpha_s }} to {{ k.ff_alpha }} a year (t&nbsp;=&nbsp;{{ k.ff_alpha_t }}), so the lead is no evidence of skill beyond known factors.</p>
     </div>
   </div>
 </div>
 {{ footer(5) }}
 </section>
 
-<!-- ============================== 6 risk and robustness ============================== -->
+<!-- ============================== 6 risk and sensitivity ============================== -->
 <section class="page" data-page="6">
 <div class="page-body">
-  <p class="eyebrow">Risk and robustness</p>
-  <h1 class="wide">Risks, and how much rests on our choices.</h1>
+  <p class="eyebrow">Risk and sensitivity</p>
+  <h1 class="wide">The lead rests on size weighting and two years.</h1>
 
   <div class="grid g2">
     <figure>
       <h3>Loss from the previous high</h3>
       {{ fig.drawdowns }}
-      <figcaption>Month-end values. The deepest loss, {{ k.mdd_s }}, ran from {{ k.dd_peak }} to {{ k.dd_trough }}.</figcaption>
+      <figcaption>Month-end values. The deepest loss, {{ k.mdd_s }}, ran from {{ k.dd_peak }} to {{ k.dd_trough }}, and the portfolio regained its previous high {{ k.dd_months }} months after the peak.</figcaption>
     </figure>
     <div class="card risk compact">
       <h2>Main risks</h2>
       <ul>
-        <li><b>Market.</b> With a beta of {{ k.beta_s }} the portfolio falls when the market falls. Its worst month was {{ k.worst_month_s }} (index fund: {{ k.worst_month_spy }}).</li>
-        <li><b>Concentration.</b> The ten largest positions hold {{ k.top10_avg }} on average and {{ k.top10_last }} today. Between rebalances one position reached {{ k.max_weight_reached }}, and one sector, {{ k.sector_max_name }}, {{ k.sector_max }}.</li>
-        <li><b>Momentum reversals.</b> When past winners fall out of favour the strategy lags: in each of the five months in which high scores did worst against low scores, it trailed the index fund by {{ k.worst_rel_low }} to {{ k.worst_rel_high }} points.</li>
-        <li><b>Long waits.</b> The portfolio stayed below a previous high for {{ k.dd_months }} months.</li>
+        <li><b>Market.</b> With a beta of {{ k.beta_s }} the portfolio falls when the market falls. Its worst month was {{ k.worst_month_s }} (index fund {{ k.worst_month_spy }}).</li>
+        <li><b>Concentration.</b> The ten largest positions hold {{ k.top10_avg }} on average and {{ k.top10_last }} at the last rebalance, and one sector, {{ k.sector_max_name }}, reached {{ k.sector_max }}. After the September 2026 rebalance the index held {{ k.ext_it_weight }} in Information Technology, more than our portfolio ever held in the sample (S&amp;P Dow Jones Indices, 2026c).</li>
+        <li><b>Momentum reversals.</b> When past winners fall out of favour the strategy lags. In each of the five months in which high scores did worst against low scores, it trailed the index fund by {{ k.worst_rel_low }} to {{ k.worst_rel_high }} points.</li>
       </ul>
     </div>
   </div>
 
-  <h2 class="mt">One assumption changed at a time <span class="small" style="font-weight: 400; letter-spacing: 0">&nbsp; return after trading costs; difference to the index fund in points a year</span></h2>
+  <h2 class="mt">One assumption changed at a time <span class="small" style="font-weight: 400; letter-spacing: 0">&nbsp; return after trading costs, and difference to the index fund in points a year</span></h2>
   <div class="grid g2">
     {% for half in sens_halves %}
     <table class="compact">
@@ -337,19 +336,20 @@
     </table>
     {% endfor %}
   </div>
-  <p class="mt-s"><b>The lead survives every change but one.</b> It does not hinge on the trading calendar, the buffer, the number of holdings or the cost assumption: it would disappear only at a trading cost of {{ k.break_even_bp }} basis points per dollar, against {{ k.cost_bp }} assumed. <b>It does hinge on weighting by size:</b> with equal weights the same stocks trail the index fund, and without the weight limits the largest position would have reached {{ k.sens_nolimit_maxw }} of the portfolio.</p>
+  <p class="small" style="margin-top: 1mm">Differences are computed from unrounded values.</p>
+  <p class="mt-s"><b>The lead survives every change but one.</b> It holds on every trading calendar, without the buffer, and with other numbers of positions. It would vanish only at {{ k.break_even_bp }} basis points per dollar traded, against {{ k.cost_bp }} assumed and an average market impact of just under {{ k.ext_cost_bp }} measured on {{ k.ext_cost_volume }} of live institutional trades (Frazzini, Israel, and Moskowitz, 2018). <b>The lead depends on weighting by size.</b> With equal weights the same stocks trail the index fund, and without the weight limits the largest position would have reached {{ k.sens_nolimit_maxw }} of the portfolio.</p>
 
   <div class="grid g2 mt">
     <figure>
       <h3>{{ k.mc_start }} over ten years, {{ k.mc_paths }} simulated paths</h3>
       {{ fig.montecarlo }}
-      <figcaption>Median {{ k.mc_median_s }} (index fund {{ k.mc_median_b }}); nine paths in ten end between {{ k.mc_p5 }} and {{ k.mc_p95 }}. Chance of a loss after one, three and ten years: {{ k.mc_loss1 }}, {{ k.mc_loss3 }}, {{ k.mc_loss10 }}.</figcaption>
+      <figcaption>Median after ten years {{ k.mc_median_s }} if the historical alpha persists and {{ k.mc_median_s0 }} if it is zero, against {{ k.mc_median_b }} for the index fund. With the historical alpha, nine paths in ten end between {{ k.mc_p5 }} and {{ k.mc_p95 }}. Market returns are drawn from the S&amp;P 500 months of {{ k.mc_market_from }} to {{ k.mc_market_to }}, which hold {{ k.mc_market_recessions }} recessions ({{ k.mc_market_recession_months }} months).</figcaption>
     </figure>
     <div>
-      <h2>How the simulation is designed, and why</h2>
-      <p><b>The economy switches between expansion and recession by a Markov chain</b> estimated from the NBER record since {{ k.mc_regime_from }} ({{ k.mc_recessions }} recessions): a recession month is followed by another with a probability of {{ k.mc_recession_stays }}. Market returns are drawn from the actual S&amp;P 500 months of each state; the strategy earns the risk-free rate plus alpha plus beta times the market plus a drawn residual.</p>
-      <p><b>Why not a constant growth rate, or an independent draw each month?</b> Recessions come in runs, and losses in a row compound. Independent draws would put the chance of losing more than 30% along the way at {{ k.mc_dd30_coin }}; clustered recessions put it at {{ k.mc_dd30 }}.</p>
-      <p><b>The alpha is the uncertain input.</b> If the historical alpha persists, the chance of ending behind the index fund is {{ k.mc_behind }}; if the true alpha is zero, it is {{ k.mc_behind0 }} and the median is {{ k.mc_median_s0 }}.</p>
+      <h2>How the simulation is designed</h2>
+      <p><b>The economy switches between expansion and recession by a Markov chain</b> (Hamilton, 1989), estimated from the NBER record since {{ k.mc_regime_from }} ({{ k.mc_recessions }} recessions), in which a recession month is followed by another with a probability of {{ k.mc_recession_stays }}.</p>
+      <p><b>Recessions come in runs, and losses in a row compound.</b> Independent monthly draws would put the chance of a fall of more than 30% along the way at {{ k.mc_dd30_coin }}, clustered recessions at {{ k.mc_dd30 }}. The chance of a loss after one, three, and ten years is {{ k.mc_loss1 }}, {{ k.mc_loss3 }}, and {{ k.mc_loss10 }}.</p>
+      <p><b>The alpha is the uncertain input.</b> With the historical alpha the chance of ending behind the index fund is {{ k.mc_behind }}, and with an alpha of zero it is {{ k.mc_behind0 }}.</p>
     </div>
   </div>
 </div>
@@ -357,78 +357,57 @@
 </section>
 
 <!-- ============================== 7 implementation, conclusion, disclosures ============================== -->
-<section class="page" data-page="7">
+<section class="page last" data-page="7">
 <div class="page-body">
   <p class="eyebrow">Implementation and conclusion</p>
-  <h1 class="wide">Running it yourself, and what we conclude.</h1>
+  <h1 class="wide">A satellite, most simply through the fund.</h1>
 
-  <div class="grid g2">
-    <div class="card">
-      <h2>In a retail account with {{ k.retail_capital }}</h2>
-      <dl class="rows compact">
-        <div><dt>Positions</dt><dd>{{ k.retail_positions }}</dd></div>
-        <div><dt>Largest and smallest position</dt><dd>{{ k.retail_largest }} and {{ k.retail_smallest }}</dd></div>
-        <div><dt>Positions smaller than one share</dt><dd>{{ k.retail_below_one }}</dd></div>
-        <div><dt>Orders per year</dt><dd>about {{ k.retail_orders }}</dd></div>
-        <div><dt>Turnover per year, one way</dt><dd>{{ k.turnover }}</dd></div>
-        <div><dt>Trading cost per year</dt><dd>about {{ k.retail_cost_usd }}, or {{ k.cost_pa }}</dd></div>
-      </dl>
-      <p class="small mt-s">Holdings of {{ k.last_rebalance }}, costs at {{ k.cost_bp }} basis points per dollar traded. The account is rebalanced at the end of {{ k.rule_trade_months }} and needs fractional shares. Every rebalance realises gains: in a taxable account part of them is taxed as short-term income, which the backtest does not model. A tax-advantaged account avoids this.</p>
-    </div>
-    <div>
-      <h2>Conclusion</h2>
-      <p>Over the {{ k.n_years }} years to {{ k.sample_last }} the rule returned {{ k.ret_s }} a year after trading costs, {{ k.lead_pp }} points more than the S&amp;P 500 index fund, with similar volatility and a similar worst loss. A real fund on the same index confirms the return.</p>
-      <p>The evidence has limits. It is one decade; {{ k.late_share }} of the lead was earned in two years, by a few very large companies; and the alpha is not statistically significant.</p>
-      <p><b>We therefore offer Quantile Alpha as a satellite:</b> a limited part of the equity allocation for an investor with a horizon of ten years or more who accepts concentration and long stretches behind the index. It does not replace a diversified core holding.</p>
-    </div>
+  <div class="card">
+    <h2>Two ways to hold the rule</h2>
+    <table class="text routes">
+      <thead><tr><th></th><th style="width: 43%">The stocks directly</th><th>The fund SPMO</th></tr></thead>
+      <tbody>
+        <tr><td>Cost a year</td><td>{{ k.cost_pa }} trading costs, at a turnover of {{ k.turnover }}</td><td>{{ k.ext_fee_fund }} fund fee</td></tr>
+        <tr><td>Orders a year</td><td>about {{ k.retail_orders }}</td><td>{{ k.retail_orders_fund }}</td></tr>
+        <tr><td>Positions</td><td>{{ k.retail_positions }} with {{ k.retail_capital }}, {{ k.retail_smallest }} to {{ k.retail_largest }}, fractional shares</td><td>one</td></tr>
+        <tr><td>Taxes</td><td>gains realised in the account at every rebalance</td><td>gains stay in the fund, except its distributions</td></tr>
+        <tr><td>Control</td><td>every position visible, a company can be left out</td><td>none</td></tr>
+        <tr><td>Return a year</td><td>{{ k.ret_s }} (backtest 2016 to 2025, after costs)</td><td>{{ k.spmo_fund }} (fund, after its fee)</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <div class="grid mt" style="grid-template-columns: 1fr 1.3fr">
-    <div class="card risk compact">
-      <h2>Limitations</h2>
-      <ul>
-        <li><b>In-sample.</b> The rule set was chosen knowing how momentum had performed in this period. There is no hold-out sample.</li>
-        <li><b>Survivorship bias.</b> Companies missing from the data overstate stock-portfolio returns by about {{ k.bias_pp }} points a year (page 3).</li>
-        <li><b>Simplified trading.</b> Month-end closing prices, a flat cost of {{ k.cost_bp }} basis points, no taxes.</li>
-        <li><b>One decade, one market.</b> Nothing here speaks for other periods or countries.</li>
-      </ul>
+  <div class="grid mt" style="grid-template-columns: 1.32fr 1fr; gap: 6mm">
+    <div>
+      <h2>Conclusion and limitations</h2>
+      <p>Over the {{ k.n_years }} years to {{ k.sample_last }} the rule returned {{ k.ret_s }} a year after trading costs, {{ k.lead_pp }} points more than the index fund, and a real fund on the same index confirms the return. <b>The evidence has limits.</b> It is one decade in one market, almost all of the lead was earned in two years by a few very large companies, the alpha is not statistically significant, and the backtest is in-sample for our choice of rule (page 2).</p>
+      <p><b>We therefore offer Quantile Alpha as a satellite</b> of at most {{ k.sat_share }} of the equity allocation. At that size the past lead would have added {{ k.sat_lead_pp }} points a year to the whole, with a tracking error of {{ k.sat_te_pts }} points, and a fall of {{ k.ext_index_fall }} would cost the whole about {{ k.sat_worst_pts }} points.</p>
+      <p>For most clients the fund is the simpler and cheaper way to hold this rule. Holding the stocks directly suits a client who wants to see and steer every position, for example to leave out a company, and who invests through a tax-advantaged account.</p>
     </div>
-    <div class="card">
+    <div class="tracker">
       <h2>Interactive tracker</h2>
-      <p>A web app reruns the backtest with the notebook&rsquo;s engine. Change the trading cost, the weighting, the weight limit, the buffer, the number of holdings or the trading months, pick a benchmark, and every measure and chart updates.</p>
-      <div class="tracker mt-s">
-        {% if screenshot %}<div class="shot"><img src="{{ screenshot }}" alt="Screenshot of the tracker app"></div>{% else %}<div class="shot empty">screenshot<br>to be added</div>{% endif %}
-        <div>
-          <p class="small" style="margin-bottom: 0.3mm">App</p>
-          <p class="link">{% if d.app_url %}<a href="{{ d.app_url }}">{{ d.app_url_text }}</a>{% else %}{{ todo("link to be added once the app is deployed") }}{% endif %}</p>
-          <p class="small" style="margin: 1.8mm 0 0.3mm">Source code</p>
-          <p class="link"><a href="{{ d.repository_url }}">{{ d.repository_url_text }}</a></p>
-        </div>
-      </div>
+      {% if screenshot %}<div class="shot"><img src="{{ screenshot }}" alt="The tracker app with equal weights: the value of 10,000 dollars and the average return a year"></div>{% else %}<div class="shot empty">picture of the app</div>{% endif %}
+      <p>A web app reruns the backtest with the notebook&rsquo;s engine for other trading costs, weights, weight limits, numbers of positions, trading months, years, and satellite shares.</p>
+      <p><b>Example.</b> Switching to <a href="{{ d.app_url }}/?weighting=equal">equal weights</a> shows {{ k.sens_equal }} a year instead of {{ k.ret_s }}, as on page 6. If the page says the app has gone to sleep, click the button, and it restarts in about a minute.</p>
+      <p class="link">App&nbsp; {% if d.app_url %}<a href="{{ d.app_url }}">{{ d.app_url_text }}</a>{% else %}{{ todo("link to be added once the app is deployed") }}{% endif %}</p>
+      <p class="link">Code&nbsp; <a href="{{ d.repository_url }}">{{ d.repository_url_text }}</a></p>
     </div>
   </div>
 
-  <div class="grid mt fine" style="grid-template-columns: 1fr 1.3fr; gap: 6mm">
-    <div>
-      <h3>Use of generative AI</h3>
-      <p><b>Tool.</b> Claude Code (Anthropic), model Claude Fable 5.2.{% if d.other_ai_tools and d.other_ai_tools | lower != "none" %} Also used: {{ d.other_ai_tools }}.{% elif d.other_ai_tools %} No other AI tool was used.{% else %} {{ todo("Other AI tools: to be completed by the group.") }}{% endif %}</p>
-      <p><b>Purpose.</b> Reading the brief and the lecture material, designing the data pipeline, writing the Python code of the notebook and the app and their automated tests, and drafting the text and layout of this prospectus.</p>
-      <p><b>How the output was checked.</b> {{ k.tests }} automated tests on made-up data with answers computed by hand; a second, independent calculation of the first purchase and of all returns; the comparison with the real fund; every reference checked against Crossref; two reviews by separate AI instances asked to find errors. {% if d.group_checks %}{{ d.group_checks }}{% else %}{{ todo("Checks by the group members: to be completed by the group.") }}{% endif %}</p>
-      <p>The group remains responsible for the code, the strategy and the conclusions.</p>
+  <div class="mt fine">
+    <h3>Use of generative AI</h3>
+    <div class="ai">
+      <p><b>Tools.</b> Claude Code (Anthropic), model Claude Fable 5.2, Codex (OpenAI), and Claude (Anthropic) on claude.ai, including model Claude Opus 5.5. No other AI tool was used.</p>
+      <p><b>Role.</b> The AI was used as an assistant. Every decision was made by the group, including the strategy, the target client, the benchmark, the cost assumption, the data sources, the index rules, and the sample. A group member directed each working session with the AI.</p>
+      <p><b>Purpose.</b> Discussing possible strategies and data sources before the group chose its strategy, reading the brief and the lecture material, designing the data pipeline, writing the Python code of the notebook and the app and their automated tests to the group&rsquo;s specification, drafting the text and layout of this prospectus, and reviewing the draft against the brief. The group then revised every text in its own words.</p>
+      <p><b>How the output was checked.</b> The group ran the notebook from start to finish in Google Colab, checked the fund fees quoted, and checked the code and results itself, for example by recomputing SPY&rsquo;s 2022 return from adjusted prices. Further checks were carried out with the AI&rsquo;s assistance. These are 46 automated tests on small made-up data sets with known correct results; a second, independent calculation of the first purchase and of all returns; the comparison with the real fund; every reference checked against Crossref; and two reviews by separate AI instances asked to find errors.</p>
+      <p>The group remains responsible for the code, the strategy, and the conclusions.</p>
     </div>
-    <div>
-      <h3>References</h3>
-      <div class="refs">
-        <p>Asness, C. S., Moskowitz, T. J., &amp; Pedersen, L. H. (2013). Value and momentum everywhere. <i>Journal of Finance, 68</i>(3), 929&ndash;985.</p>
-        <p>Daniel, K., &amp; Moskowitz, T. J. (2016). Momentum crashes. <i>Journal of Financial Economics, 122</i>(2), 221&ndash;247.</p>
-        <p>Hong, H., &amp; Stein, J. C. (1999). A unified theory of underreaction, momentum trading, and overreaction in asset markets. <i>Journal of Finance, 54</i>(6), 2143&ndash;2184.</p>
-        <p>Jegadeesh, N. (1990). Evidence of predictable behavior of security returns. <i>Journal of Finance, 45</i>(3), 881&ndash;898.</p>
-        <p>Jegadeesh, N., &amp; Titman, S. (1993). Returns to buying winners and selling losers: Implications for stock market efficiency. <i>Journal of Finance, 48</i>(1), 65&ndash;91.</p>
-        <p>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <i>Econometrica, 55</i>(3), 703&ndash;708.</p>
-        <p>S&amp;P Dow Jones Indices (2026). <i>S&amp;P Momentum Indices Methodology</i>.</p>
-        <p>Data: Yahoo Finance, retrieved with yfinance; FRED, Federal Reserve Bank of St. Louis, series DGS3MO and USREC; Wikipedia, &ldquo;List of S&amp;P 500 companies&rdquo; and &ldquo;Historical components of the S&amp;P 500&rdquo; (CC BY-SA 4.0).</p>
-      </div>
-    </div>
+  </div>
+
+  <div class="mt-s fine">
+    <h3>References</h3>
+    <p class="refs">Asness, Moskowitz, &amp; Pedersen (2013), <i>Journal of Finance, 68</i>(3), 929&ndash;985. Brown, Goetzmann, Ibbotson, &amp; Ross (1992), <i>Review of Financial Studies, 5</i>(4), 553&ndash;580. Carhart (1997), <i>Journal of Finance, 52</i>(1), 57&ndash;82. Daniel &amp; Moskowitz (2016), <i>Journal of Financial Economics, 122</i>(2), 221&ndash;247. Frazzini, Israel, &amp; Moskowitz (2018), Trading costs, <a href="https://doi.org/10.2139/ssrn.3229719">SSRN 3229719</a>. French (2026), <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Data Library</a>, Tuck School of Business. Grinold &amp; Kahn (2000), <i>Active portfolio management</i> (2nd ed.), McGraw-Hill. Hamilton (1989), <i>Econometrica, 57</i>(2), 357&ndash;384. Invesco (2025), <a href="https://www.sec.gov/Archives/edgar/data/1378872/000119312525325661/d54028d497k.htm">Invesco S&amp;P 500 Momentum ETF, summary prospectus</a>, 19 December 2025. Jegadeesh &amp; Titman (1993), <i>Journal of Finance, 48</i>(1), 65&ndash;91. K&uuml;nsch (1989), <i>Annals of Statistics, 17</i>(3), 1217&ndash;1241. Newey &amp; West (1987), <i>Econometrica, 55</i>(3), 703&ndash;708. S&amp;P Dow Jones Indices (2026a), <a href="https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-momentum-indices.pdf">S&amp;P Momentum Indices Methodology</a>, November 2026. S&amp;P Dow Jones Indices (2026b), <a href="https://www.spglobal.com/spdji/en/documents/education/education-momentum-a-practioners-guide.pdf">Momentum: A Practitioner&rsquo;s Guide</a>, August 2026. S&amp;P Dow Jones Indices (2026c), <a href="https://www.spglobal.com/spdji/en/blog/article/inside-the-september-2026-sp-500-momentum-index-reconstitution/">Inside the September 2026 S&amp;P 500 Momentum Index Reconstitution</a>, 2 October 2026. State Street (2026), <a href="https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy">SPDR S&amp;P 500 ETF Trust (SPY)</a>, fund page. Data from Yahoo Finance through yfinance 0.2.66, from FRED, series <a href="https://fred.stlouisfed.org/series/DGS3MO">DGS3MO</a> and <a href="https://fred.stlouisfed.org/series/USREC">USREC</a>, and from Wikipedia, revisions <a href="https://en.wikipedia.org/w/index.php?oldid=1384572480">1384572480</a> and <a href="https://en.wikipedia.org/w/index.php?oldid=1387311792">1387311792</a> (CC BY-SA 4.0). Web sources were read between 24 November and 2 December 2026. The notebook lists every reference in full, with titles and DOIs.</p>
   </div>
 </div>
 {{ footer(7) }}

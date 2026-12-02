@@ -3,11 +3,11 @@
     python prospectus/build_prospectus.py
 
 Reads   outputs/tables/tab_prospectus_key_figures.csv   every number, with its text "as printed" (notebook, section 12.6)
-        outputs/prospectus/px_*.svg                      the five figures (notebook, section 12.6)
+        outputs/prospectus/px_*.svg                      the six figures (notebook, section 12.6)
         prospectus/details.toml                          group name, members, date, app link: filled in by the group
         prospectus/template.html, style.css              text and layout
         static/Inter-*.ttf                               the typeface (shared with the tracker app)
-        prospectus/app_screenshot.png                    optional: a screenshot of the tracker app
+        prospectus/app_screenshot.png                    a picture of the tracker app (tools/app_screenshot.py)
 Writes  prospectus/build/investor_prospectus.html        the page that is printed
         investor_prospectus.pdf                          cover + 7 content pages, A4
 
@@ -30,12 +30,13 @@ CONTENT_PAGES = 7
 MINUS = "\u2212"
 
 FIGURES = {"cumulative": "px_cumulative_performance", "years": "px_calendar_years", "groups": "px_score_groups",
-           "drawdowns": "px_drawdowns", "montecarlo": "px_monte_carlo"}
-FIGURE_TEXT = {"cumulative": "Line chart: value of one dollar in the strategy, the S&P 500 index fund and the cap-weighted universe",
-               "years": "Bar chart: strategy return minus index fund return for each calendar year",
-               "groups": "Bar chart: average return per year of the five momentum score groups",
-               "drawdowns": "Line chart: loss from the previous high, strategy and index fund",
-               "montecarlo": "Fan chart: simulated value of 100,000 dollars over ten years"}
+           "risk": "px_risk_return", "drawdowns": "px_drawdowns", "montecarlo": "px_monte_carlo"}
+FIGURE_TEXT = {"cumulative": "Line chart of the value of one dollar in the strategy, the real fund on the same index, the S&P 500 index fund, and the cap-weighted universe",
+               "years": "Bar chart of the strategy's return minus the index fund's return for each calendar year",
+               "groups": "Bar chart of the average return a year of the five momentum score groups",
+               "risk": "Scatter chart of average return against volatility for the strategy, the real fund, the index fund, the cap-weighted universe, and the five score groups, with the Sharpe ratios as lines",
+               "drawdowns": "Line chart of the loss from the previous high for the strategy and the index fund",
+               "montecarlo": "Fan chart of the simulated value of 100,000 dollars over ten years, with the median if the alpha is zero"}
 FONTS = (("Inter-Regular.ttf", 400), ("Inter-Medium.ttf", 500), ("Inter-SemiBold.ttf", 600), ("Inter-Bold.ttf", 700))
 
 # the sensitivity table of page 6: label, key of the variant in the key-figure table
@@ -44,7 +45,7 @@ SENSITIVITIES = (("Base case", None), ("Equal weights", "sens_equal"), ("Market 
                  ("No buffer rule", "sens_nobuffer"), ("No risk adjustment", "sens_norisk"),
                  ("One stock fewer each time", "sens_fewer"), ("One stock more each time", "sens_more"),
                  ("Rebalanced every quarter", "sens_quarterly"), ("Rebalanced once a year", "sens_yearly"),
-                 ("Trading cost of 50 bp", "sens_cost50"))
+                 ("Trading cost of 50 basis points", "sens_cost50"))
 
 
 def typographic(text):
@@ -93,6 +94,29 @@ def check_claims(k, v):
         ("the rule is the one described in words", v["rule_lookback"] == 12 and v["rule_skip"] == 1 and k["rule_fraction"] == "fifth"
          and k["rule_trades_per_year"] == "twice" and abs(v["rule_buffer"] - 0.20) < 1e-12),
         ("the ten largest holdings are listed in order", all(v[f"top{i}_weight"] >= v[f"top{i + 1}_weight"] for i in range(1, 10))),
+        ("the largest position is above the weight limit at the trade", v["top1_weight"] > v["weight_limit"]),
+        ("the deepest fall of the sample lies within a third", abs(v["mdd_s"]) < 1 / 3),
+        ("the satellite is a fifth, and the fall quoted from S&P costs the whole about that share of it",
+         abs(v["sat_share"] - 0.2) < 1e-12 and abs(v["sat_worst_pts"] - v["sat_share"] * abs(v["ext_index_fall"])) < 1e-9),
+        ("the weights are more concentrated than the universe's", v["holdings_eff"] < v["holdings_eff_uni"] < v["holdings_avg"]),
+        ("the Sharpe difference is within chance", v["sharpe_boot_low"] < 0 < v["sharpe_boot_high"] and v["sharpe_diff"] > 0),
+        ("the interval of beta includes one", v["beta_ci_low"] < 1 < v["beta_ci_high"]),
+        ("alpha is above the lead because beta is below one", v["alpha_s"] > v["lead_pp"] and v["beta_s"] < 1),
+        ("the universe's information ratio is above the strategy's", v["ir_uni"] > v["ir_s"] and v["te_uni"] < v["te_s"]),
+        ("returns do not rise from Q1 to Q4, and Q1 carries more market risk", not (v["q1_ret"] < v["q2_ret"] < v["q3_ret"] < v["q4_ret"])
+         and v["q1_beta"] > v["q5_beta"] and abs(v["slope_t"]) < 1.96),
+        ("size alone leads the index fund and the score adds to it", v["sens_cap_vs_spy"] > 0 and v["score_adds_pp"] > 0),
+        ("random portfolios earned less than the index fund", v["random_mean"] < v["ret_spy"]),
+        ("the four-factor alpha is smaller and not significant, the momentum loading is", abs(v["ff_alpha_t"]) < 1.96 and v["ff_mom_t"] > 1.96
+         and 0 < v["ff_alpha"] < v["alpha_s"]),
+        ("the break-even cost is above the assumed cost, which is above the measured market impact", v["break_even_bp"] > v["cost_bp"] > v["ext_cost_bp"]),
+        ("the fund costs less a year than trading the stocks", v["ext_fee_fund"] < v["cost_pa"]),
+        ("the index holds more in Information Technology today than the portfolio ever did", k["sector_max_name"] == "Information Technology"
+         and v["ext_it_weight"] > v["sector_max"]),
+        ("S&P's long history shows a higher return, higher volatility and a deeper fall than the S&P 500", v["ext_index_return"] > v["ext_sp500_return"]
+         and v["ext_index_vol"] > v["ext_sp500_vol"] and abs(v["ext_index_fall"]) > abs(v["ext_sp500_fall"])),
+        ("the median without alpha is below the index fund's", v["mc_median_s0"] < v["mc_median_b"]),
+        ("the engine has the 46 tests that the AI disclosure names", v["tests"] == 46),
     ]
     failed = [text for text, holds in claims if not holds]
     if failed:
@@ -141,14 +165,12 @@ def load_details(with_student_numbers=False):
         if name:
             people.append({"name": name, "number": number})
     d["members"] = people
-    for field in ("course", "moodle_group", "submission_date", "app_url", "repository_url", "group_checks", "other_ai_tools"):
+    for field in ("course", "moodle_group", "submission_date", "app_url", "repository_url"):
         d[field] = str(d.get(field, "")).strip()
     for field in ("app_url", "repository_url"):                  # printed without the scheme; may break after a slash
         d[field + "_text"] = Markup("/<wbr>").join(re.sub(r"^https?://", "", d[field]).rstrip("/").split("/"))
     missing = [text for text, empty in (("group name", not d["moodle_group"]), ("members", not d["members"]),
-                                        ("submission date", not d["submission_date"]), ("app link", not d["app_url"]),
-                                        ("the group's own checks", not d["group_checks"]),
-                                        ("other AI tools used (or \"none\")", not d["other_ai_tools"])) if empty]
+                                        ("submission date", not d["submission_date"]), ("app link", not d["app_url"])) if empty]
     return d, missing
 
 
