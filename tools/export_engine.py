@@ -1,9 +1,11 @@
 """Export the calculation engine and its tests from the notebook.
 
-The notebook is the single source of truth. Code cells whose first line starts
-with ``# [engine]`` are concatenated into ``quantile_alpha/engine.py`` and cells
-starting with ``# [tests]`` into ``tests/test_engine.py``, so that the future
-Streamlit app and ``pytest`` run exactly the code the notebook runs.
+The notebook is the single source of truth. Code cells that start with
+``# [engine]`` are concatenated into ``quantile_alpha/engine.py`` and cells
+starting with ``# [tests]`` into ``tests/test_engine.py``, so that the deployed
+Streamlit app and ``pytest`` run exactly the code the notebook runs. A first line
+``#@title ...``, which Google Colab shows as the heading of a hidden cell, is
+left out of the exported files.
 
 Usage (from the repository root):
     python tools/export_engine.py            # write the two files
@@ -32,6 +34,8 @@ def collect(marker):
         if cell["cell_type"] != "code":
             continue
         src = "".join(cell["source"]) if isinstance(cell["source"], list) else cell["source"]
+        if src.lstrip().startswith("#@title"):                       # Colab's heading of the cell, no part of the code
+            src = src.lstrip().partition("\n")[2]
         if src.lstrip().startswith(marker):
             parts.append(src.rstrip() + "\n")
     return HEADERS[marker] + "\n\n" + "\n\n".join(parts)
