@@ -148,6 +148,7 @@ Every page was then looked at as an image. The PDF is A4, its text can be select
 | The route without a snapshot, which downloads through the engine | PASS on the downloads of the saved notebook run. The first page shows the same value of USD 10,000 as with the snapshot |
 | The tests of the app in the four environments of section 1 | PASS |
 | The app in a browser on a local server, with the layout, typeface, colours, charts, and the scenario link with equal weights | Looked at on 2 December 2026. The picture on page 7 of the prospectus was taken there with `tools/app_screenshot.py` |
+| The deployed app, <https://quantile-alpha.streamlit.app>, opened in a headless browser on 2 December 2026 after the final code was pushed | PASS. The first page shows the figures of the notebook (USD 51,451 against USD 39,426, 17.8% a year, Sharpe ratio 0.96). The link with equal weights opens that scenario and shows 13.9% a year, as in the notebook's sensitivity table. The sequence of an impossible combination, the reset, and a change of the comparison ends without an error. The page holds no link to the repository |
 
 ## 11. Not tested
 
