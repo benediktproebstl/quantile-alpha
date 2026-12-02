@@ -1,0 +1,16 @@
+,value
+"Treasury bills, average return a year",0.02190792638171162
+"strategy, return above Treasury bills a year",0.15611151879937318
+"SPY, return above Treasury bills a year",0.12740036213120315
+part explained by the market (beta x SPY's return above bills),0.12151607157651252
+alpha a year (what is left),0.03459544722286072
+alpha divided by residual volatility (the other definition of the information ratio),0.4540629693109507
+"years until a lead of this size has a t-statistic of 1.96, (1.96 / information ratio) squared",27.05189536530519
+average return minus one volatility,0.01494012626153926
+average return plus one volatility,0.34109876410063034
+calendar years inside that band,7.0
+calendar years,10.0
+cap-weighted universe: tracking error against SPY,0.005242211296836426
+cap-weighted universe: return minus SPY a year,0.003562219478508072
+"compounded return a year, strategy",0.17798486005585246
+"compounded return a year, SPY",0.14704023994946613

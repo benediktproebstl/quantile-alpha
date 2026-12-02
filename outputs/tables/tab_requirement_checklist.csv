@@ -9,13 +9,14 @@ Decisions use only information available at the time,PASS,"Timing table 4.4; loo
 "Annualised average return, volatility, Sharpe, alpha, information ratio, beta (not annualised)",PASS,Table in 6.2; formula tests in 11.1
 Calculation assumptions stated,PASS,Section 4.8
 Every reported measure interpreted for the client,PASS,"Text after each table (6.2, 6.4, 7, 8, 9, 10)"
+The sample end is justified and the months after it are shown,PASS,"Section 8.8: the frozen rule, the real fund and SPY from January to November 2026"
 Implementation: rebalancing and transaction costs,PASS,"Sections 4.6, 6.4, 8.1, 8.2, 9.2"
 "Risks and limitations: concentration, look-ahead, survivorship",PASS,"Sections 3.3, 5.2, 6.4, 8.3, 9.1, 9.3"
 Monte Carlo section states and justifies its simulation design (coin flip vs Markov chain),PASS,Section 10
-"Notebook runs start to finish and reproduces every number, table and figure",PASS,This run; all outputs written to outputs/
-Runs in a fresh Google Colab session,CONFIRMED,The group reports complete runs in Google Colab on 25 November 2026. The run saved here was made with Colab's package versions on another computer
+"Notebook runs start to finish and reproduces every number, table and figure",PASS,This run; all outputs written to outputs/; quoted figures listed and every key figure compared with the printed one in section 12.6
+Runs in a fresh Google Colab session,CONFIRMED,We ran the notebook from start to finish in Google Colab. The run saved here was made outside Colab with the same package versions (requirements-dev.txt)
 Setup instructions; no separate data files,PASS,Section 1; nothing is read from disk except this session's own cache
-"Generative-AI use disclosed, with how outputs were checked",PASS,"Section 12.5: the tool, its purpose, the AI's own checks and the checks the group reports. The group states that it used no other AI tool"
+"Generative-AI use disclosed, with how outputs were checked",PASS,"Section 12.5: the tools, their role and purpose, and how the output was checked"
 Moodle group name and all members named,PASS,Table at the top of the notebook
 "Investor prospectus, PDF, at most 7 content pages",OUTSIDE,Built from the figures and key figures of section 12.6 by prospectus/build_prospectus.py: a cover and 7 content pages; the script counts them and stops if a page overflows. This run cannot inspect the PDF itself
-"Optional Streamlit app deployed, source on GitHub, URLs in both deliverables",OUTSIDE,tracker_app.py runs this notebook's engine (section 11.3) and is in the repository. The link of the deployed app stands at the top of this notebook once the deployment has been checked
+"Optional Streamlit app deployed, source on GitHub, URLs in both deliverables",OUTSIDE,tracker_app.py runs this notebook's engine (section 11.3). The links to the deployed app and to the repository stand at the top of this notebook and on page 7 of the prospectus

@@ -1,15 +1,15 @@
 ,Strategy net vs SPY
-alpha per month,0.002882945645102923
-alpha p.a. (x12),0.03459534774123507
-standard error of alpha p.a.,0.025597487422627865
-t-statistic of alpha,1.351513418877714
-p-value of alpha,0.17911629457084427
-"95% CI alpha p.a., low",-0.01609464625208289
-"95% CI alpha p.a., high",0.08528534173455304
-beta (not annualised),0.9538126147217678
-standard error of beta,0.04932701563876069
-"95% CI beta, low",0.8561316945144677
-"95% CI beta, high",1.051493534929068
-R squared,0.7823954975802065
+alpha per month,0.002882953935238393
+alpha p.a. (x12),0.03459544722286072
+standard error of alpha p.a.,0.02559751140250631
+t-statistic of alpha,1.351516039151892
+p-value of alpha,0.17911545813957871
+"95% CI alpha p.a., low",-0.016094594257145073
+"95% CI alpha p.a., high",0.08528548870286651
+beta (not annualised),0.9538126073093051
+standard error of beta,0.04932712492668802
+"95% CI beta, low",0.8561314706821553
+"95% CI beta, high",1.051493743936455
+R squared,0.7823941176675204
 observations,120.0
 Newey-West lags,4.0
