@@ -42,31 +42,31 @@ z
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #71717a" x="26.965409" y="137.11625" transform="rotate(-0 26.965409 137.11625)">2016</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #71717a" x="26.965409" y="137.35625" transform="rotate(-0 26.965409 137.35625)">2016</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2"/>
      <g id="text_2">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #71717a" x="67.469573" y="137.11625" transform="rotate(-0 67.469573 137.11625)">2018</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #71717a" x="67.469573" y="137.35625" transform="rotate(-0 67.469573 137.35625)">2018</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3"/>
      <g id="text_3">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #71717a" x="107.918327" y="137.11625" transform="rotate(-0 107.918327 137.11625)">2020</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #71717a" x="107.918327" y="137.35625" transform="rotate(-0 107.918327 137.35625)">2020</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4"/>
      <g id="text_4">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #71717a" x="148.422491" y="137.11625" transform="rotate(-0 148.422491 137.11625)">2022</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #71717a" x="148.422491" y="137.35625" transform="rotate(-0 148.422491 137.35625)">2022</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5"/>
      <g id="text_5">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #71717a" x="188.871246" y="137.11625" transform="rotate(-0 188.871246 137.11625)">2024</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #71717a" x="188.871246" y="137.35625" transform="rotate(-0 188.871246 137.35625)">2024</text>
      </g>
     </g>
    </g>
@@ -79,7 +79,7 @@ L 229.32 111.445238
      </g>
      <g id="line2d_7"/>
      <g id="text_6">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: end; fill: #71717a" x="23.41" y="114.173363" transform="rotate(-0 23.41 114.173363)">−25%</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: end; fill: #71717a" x="23.41" y="114.293363" transform="rotate(-0 23.41 114.293363)">−25%</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -90,7 +90,7 @@ L 229.32 91.504627
      </g>
      <g id="line2d_9"/>
      <g id="text_7">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: end; fill: #71717a" x="23.41" y="94.232752" transform="rotate(-0 23.41 94.232752)">−20%</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: end; fill: #71717a" x="23.41" y="94.352752" transform="rotate(-0 23.41 94.352752)">−20%</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -101,7 +101,7 @@ L 229.32 71.564016
      </g>
      <g id="line2d_11"/>
      <g id="text_8">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: end; fill: #71717a" x="23.41" y="74.292141" transform="rotate(-0 23.41 74.292141)">−15%</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: end; fill: #71717a" x="23.41" y="74.412141" transform="rotate(-0 23.41 74.412141)">−15%</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -112,7 +112,7 @@ L 229.32 51.623405
      </g>
      <g id="line2d_13"/>
      <g id="text_9">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: end; fill: #71717a" x="23.41" y="54.35153" transform="rotate(-0 23.41 54.35153)">−10%</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: end; fill: #71717a" x="23.41" y="54.47153" transform="rotate(-0 23.41 54.47153)">−10%</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -123,7 +123,7 @@ L 229.32 31.682794
      </g>
      <g id="line2d_15"/>
      <g id="text_10">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: end; fill: #71717a" x="23.41" y="34.410919" transform="rotate(-0 23.41 34.410919)">−5%</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: end; fill: #71717a" x="23.41" y="34.530919" transform="rotate(-0 23.41 34.530919)">−5%</text>
      </g>
     </g>
     <g id="ytick_6">
@@ -134,7 +134,7 @@ L 229.32 11.742183
      </g>
      <g id="line2d_17"/>
      <g id="text_11">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: end; fill: #71717a" x="23.41" y="14.470308" transform="rotate(-0 23.41 14.470308)">0%</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: end; fill: #71717a" x="23.41" y="14.590308" transform="rotate(-0 23.41 14.590308)">0%</text>
      </g>
     </g>
    </g>
@@ -645,26 +645,26 @@ L 229.32 128.16
 " style="fill: none; stroke: #e4e4e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_12">
-    <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: start" x="168.493808" y="106.949927" transform="rotate(-0 168.493808 106.949927)">−23.1%</text>
+    <text style="font-size: 7.5px; font-family: 'Source Sans 3'; text-anchor: start" x="168.493808" y="106.888404" transform="rotate(-0 168.493808 106.888404)">−23.1%</text>
    </g>
    <g id="legend_1">
     <g id="line2d_20">
-     <path d="M 31.41 108.767813 
-L 37.41 108.767813 
-L 43.41 108.767813 
+     <path d="M 31.71 107.58375 
+L 38.11 107.58375 
+L 44.51 107.58375 
 " style="fill: none; stroke: #f16034; stroke-width: 1.5; stroke-linecap: round"/>
     </g>
     <g id="text_13">
-     <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: start" x="49.41" y="111.392813" transform="rotate(-0 49.41 111.392813)">Quantile Alpha</text>
+     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: start" x="50.91" y="110.38375" transform="rotate(-0 50.91 110.38375)">Quantile Alpha</text>
     </g>
     <g id="line2d_21">
-     <path d="M 31.41 119.504531 
-L 37.41 119.504531 
-L 43.41 119.504531 
+     <path d="M 31.71 118.92 
+L 38.11 118.92 
+L 44.51 118.92 
 " style="fill: none; stroke: #71717a; stroke-width: 1.1; stroke-linecap: round"/>
     </g>
     <g id="text_14">
-     <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: start" x="49.41" y="122.129531" transform="rotate(-0 49.41 122.129531)">Index fund (SPY)</text>
+     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: start" x="50.91" y="121.72" transform="rotate(-0 50.91 121.72)">Index fund (SPY)</text>
     </g>
    </g>
   </g>

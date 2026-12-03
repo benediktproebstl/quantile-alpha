@@ -588,6 +588,10 @@ def test_sector_weights_and_retail_example_add_up():
     assert abs(invested + ex["initial cost"] - 9000.0) < 1e-9 and ex["ten largest positions, share of capital"] == 1.0
     assert ex["positions smaller than one share"] == 1                                      # the 5,000-dollar share
     assert ex["uninvested with whole shares only"] > 0.2 * invested - 1e-9                  # that position stays in cash
+    styled = {"Oracle Corporation": "Oracle", "Visa Inc.": "Visa", "Alphabet Inc. (Class A)": "Alphabet", "Lilly (Eli)": "Eli Lilly",
+              "Hershey Company (The)": "Hershey", "Merck & Co.": "Merck", "News Corp (Class A)": "News Corp", "Nvidia": "Nvidia",
+              "Tesla, Inc.": "Tesla", "The Goodyear Tire & Rubber Company": "Goodyear Tire & Rubber", "Church & Dwight": "Church & Dwight"}
+    assert all(display_name(raw) == short for raw, short in styled.items())                 # company names in one style
 
 
 def test_spin_off_counted_twice_by_yahoo_is_repaired_and_real_distributions_are_kept():

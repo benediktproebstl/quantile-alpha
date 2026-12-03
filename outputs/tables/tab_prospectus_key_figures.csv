@@ -1,6 +1,7 @@
 key,value,as printed,source
 sample_first,2016-01,January 2016,1
 sample_last,2025-12,December 2025,1
+sample_last_day,2025-12-31,31 December 2025,1
 n_months,120,120,6.2
 n_years,10,10,6.4
 rule_lookback,12,12,4.1
@@ -115,26 +116,28 @@ break_even_bp,149.14284044693883,149,8.2
 last_rebalance,2025-09-30,30 September 2025,5
 holdings_last,98,98,5
 top10_last,0.5892067817991011,59%,5
+top10_set,0.581993232781,58%,5
+last_rebalance_month,2025-09,September 2025,5
 top1_name,NVDA,Nvidia,5
-top1_weight,0.09205274964984624,9.2%,5
+top1_weight,0.09,9.0%,5
 top2_name,MSFT,Microsoft,5
-top2_weight,0.08784467752673623,8.8%,5
+top2_weight,0.09,9.0%,5
 top3_name,META,Meta Platforms,5
-top3_weight,0.08543241399636796,8.5%,5
+top3_weight,0.09,9.0%,5
 top4_name,AVGO,Broadcom,5
-top4_weight,0.07601061205364329,7.6%,5
-top5_name,ORCL,Oracle Corporation,5
-top5_weight,0.048886279526064606,4.9%,5
-top6_name,WMT,Walmart,5
-top6_weight,0.04760547342525383,4.8%,5
-top7_name,JPM,JPMorgan Chase,5
-top7_weight,0.042405454615610405,4.2%,5
+top4_weight,0.071759217814,7.2%,5
+top5_name,WMT,Walmart,5
+top5_weight,0.046916059064,4.7%,5
+top6_name,JPM,JPMorgan Chase,5
+top6_weight,0.042438828936,4.2%,5
+top7_name,ORCL,Oracle,5
+top7_weight,0.041166189939,4.1%,5
 top8_name,NFLX,Netflix,5
-top8_weight,0.038870714906407304,3.9%,5
+top8_weight,0.041026237625,4.1%,5
 top9_name,PLTR,Palantir Technologies,5
-top9_weight,0.03879508643932769,3.9%,5
-top10_name,V,Visa Inc.,5
-top10_weight,0.03130331965984353,3.1%,5
+top9_weight,0.034903869398,3.5%,5
+top10_name,V,Visa,5
+top10_weight,0.033782830005,3.4%,5
 sector_max,0.4371621141078998,44%,9.1
 sector_max_name,Information Technology,Information Technology,9.1
 coverage_first,0.77,77%,3.3
@@ -256,14 +259,14 @@ first_carried_share,0.09870129870129873,10%,3.4
 first_carried_value,0.05673419155226746,6%,3.4
 carry_back_days,120,120,2
 sens_nocarry_pp,-0.0007908039254980181,-0.08,8.1
-sens_edge_pp,2.7773886195014974e-05,+0.00,8.1
+sens_edge_bound,0.0027773886195014974,less than 0.01,8.1
 spmo_gap_pp,0.0014668629167944314,0.15,5.2
 spmo_te,0.026970645692302456,2.7%,5.2
 no_buffer_turnover,1.1381406963070186,114%,8.1
 sat_share,0.2,a fifth,9.2
 sat_lead_pp,0.005742231333634016,0.6,9.2
 sat_te_pts,0.015237841883424141,1.5,9.2
-sat_worst_pts,0.11721999999999999,12,12.6
+sat_extra_pts,0.02239999999999999,2,12.6
 after_first,2026-01,January,8.8
 after_last,2026-11,November 2026,8.8
 after_months,11,11,8.8
@@ -276,6 +279,37 @@ ff_alpha_t,0.6472462842265744,0.65,8.9
 ff_mom,0.411901599760896,0.41,8.9
 ff_mom_t,8.159600859618067,8.16,8.9
 ff_r2,0.8940250942215253,89%,8.9
+mc_dd30_zero,0.4576,46%,10
+mc_loss1_zero,0.2595,26%,10
+mc_loss3_zero,0.1681,17%,10
+mc_loss10_zero,0.0625,6%,10
+mc_dd30_index,0.3993,40%,10
+sens_equal_cost,0.0020960177301982286,0.21%,8.1
+sens_equal_gap,0.010127667257533812,1.0,8.1
+sens_shown,11,eleven,8.1
+sens_negative,1,One,8.1
+gates_missed,3,Three,3.4
+gates_total_word,9,nine,3.4
+gate_names_min,385,385,3.4
+gate_names_target,400,400,3.4
+gate_coverage_min,0.77,77%,3.4
+gate_target,0.95,95%,3.4
+gate_shares_first,0.9012987012987013,90%,3.4
+sector_last1_name,Information Technology,Information Technology,9.1
+sector_last1_weight,0.38900151051678716,39%,9.1
+sector_last2_name,Financials,Financials,9.1
+sector_last2_weight,0.1792267496786389,18%,9.1
+sector_last3_name,Communication Services,Communication Services,9.1
+sector_last3_weight,0.16376357924035348,16%,9.1
+sector_last4_name,Industrials,Industrials,9.1
+sector_last4_weight,0.08301623956919767,8%,9.1
+sector_last5_name,Consumer Staples,Consumer Staples,9.1
+sector_last5_weight,0.068812818450768,7%,9.1
+y2024_top_names,"NVDA, META, AVGO","Nvidia, Meta Platforms, and Broadcom",8.3
+y2024_top_share,0.48145170998909637,48%,8.3
+y2024_top_returns,"1.7125, 0.6605, 1.1049","171%, 66%, and 110%",8.3
+sample_first_year,2016,2016,1
+sample_last_year,2025,2025,1
 lead_vs_uni_pp,0.025148937189661963,2.5,"6.2, text"
 beta_s_3,0.9538126073093051,0.954,6.2
 beta_move,0.0953812607309305,9.5%,"6.2, text"

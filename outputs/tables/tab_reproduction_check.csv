@@ -1,6 +1,7 @@
 key,printed,this run,result
 sample_first,January 2016,January 2016,same
 sample_last,December 2025,December 2025,same
+sample_last_day,31 December 2025,31 December 2025,same
 n_months,120,120,same
 n_years,10,10,same
 rule_lookback,12,12,same
@@ -115,26 +116,28 @@ break_even_bp,149,149,same
 last_rebalance,30 September 2025,30 September 2025,same
 holdings_last,98,98,same
 top10_last,59%,59%,same
+top10_set,58%,58%,same
+last_rebalance_month,September 2025,September 2025,same
 top1_name,Nvidia,Nvidia,same
-top1_weight,9.2%,9.2%,same
+top1_weight,9.0%,9.0%,same
 top2_name,Microsoft,Microsoft,same
-top2_weight,8.8%,8.8%,same
+top2_weight,9.0%,9.0%,same
 top3_name,Meta Platforms,Meta Platforms,same
-top3_weight,8.5%,8.5%,same
+top3_weight,9.0%,9.0%,same
 top4_name,Broadcom,Broadcom,same
-top4_weight,7.6%,7.6%,same
-top5_name,Oracle Corporation,Oracle Corporation,same
-top5_weight,4.9%,4.9%,same
-top6_name,Walmart,Walmart,same
-top6_weight,4.8%,4.8%,same
-top7_name,JPMorgan Chase,JPMorgan Chase,same
-top7_weight,4.2%,4.2%,same
+top4_weight,7.2%,7.2%,same
+top5_name,Walmart,Walmart,same
+top5_weight,4.7%,4.7%,same
+top6_name,JPMorgan Chase,JPMorgan Chase,same
+top6_weight,4.2%,4.2%,same
+top7_name,Oracle,Oracle,same
+top7_weight,4.1%,4.1%,same
 top8_name,Netflix,Netflix,same
-top8_weight,3.9%,3.9%,same
+top8_weight,4.1%,4.1%,same
 top9_name,Palantir Technologies,Palantir Technologies,same
-top9_weight,3.9%,3.9%,same
-top10_name,Visa Inc.,Visa Inc.,same
-top10_weight,3.1%,3.1%,same
+top9_weight,3.5%,3.5%,same
+top10_name,Visa,Visa,same
+top10_weight,3.4%,3.4%,same
 sector_max,44%,44%,same
 sector_max_name,Information Technology,Information Technology,same
 coverage_first,77%,77%,same
@@ -256,14 +259,14 @@ first_carried_share,10%,10%,same
 first_carried_value,6%,6%,same
 carry_back_days,120,120,same
 sens_nocarry_pp,-0.08,-0.08,same
-sens_edge_pp,+0.00,+0.00,same
+sens_edge_bound,less than 0.01,less than 0.01,same
 spmo_gap_pp,0.15,0.15,same
 spmo_te,2.7%,2.7%,same
 no_buffer_turnover,114%,114%,same
 sat_share,a fifth,a fifth,same
 sat_lead_pp,0.6,0.6,same
 sat_te_pts,1.5,1.5,same
-sat_worst_pts,12,12,same
+sat_extra_pts,2,2,same
 after_first,January,January,same
 after_last,November 2026,November 2026,same
 after_months,11,11,same
@@ -276,6 +279,37 @@ ff_alpha_t,0.65,0.65,same
 ff_mom,0.41,0.41,same
 ff_mom_t,8.16,8.16,same
 ff_r2,89%,89%,same
+mc_dd30_zero,46%,46%,same
+mc_loss1_zero,26%,26%,same
+mc_loss3_zero,17%,17%,same
+mc_loss10_zero,6%,6%,same
+mc_dd30_index,40%,40%,same
+sens_equal_cost,0.21%,0.21%,same
+sens_equal_gap,1.0,1.0,same
+sens_shown,eleven,eleven,same
+sens_negative,One,One,same
+gates_missed,Three,Three,same
+gates_total_word,nine,nine,same
+gate_names_min,385,385,same
+gate_names_target,400,400,same
+gate_coverage_min,77%,77%,same
+gate_target,95%,95%,same
+gate_shares_first,90%,90%,same
+sector_last1_name,Information Technology,Information Technology,same
+sector_last1_weight,39%,39%,same
+sector_last2_name,Financials,Financials,same
+sector_last2_weight,18%,18%,same
+sector_last3_name,Communication Services,Communication Services,same
+sector_last3_weight,16%,16%,same
+sector_last4_name,Industrials,Industrials,same
+sector_last4_weight,8%,8%,same
+sector_last5_name,Consumer Staples,Consumer Staples,same
+sector_last5_weight,7%,7%,same
+y2024_top_names,"Nvidia, Meta Platforms, and Broadcom","Nvidia, Meta Platforms, and Broadcom",same
+y2024_top_share,48%,48%,same
+y2024_top_returns,"171%, 66%, and 110%","171%, 66%, and 110%",same
+sample_first_year,2016,2016,same
+sample_last_year,2025,2025,same
 lead_vs_uni_pp,2.5,2.5,same
 beta_s_3,0.954,0.954,same
 beta_move,9.5%,9.5%,same

@@ -1020,6 +1020,28 @@ def universe_at(month, spells_mapped, panel, cfg, inputs=None):
     return mem
 
 
+KEEP_NAMES = {"Southern Company"}                    # names in which the legal form is part of the common name
+LEGAL_FORMS = (" & Company", " & Co.", ", Inc.", " Inc.", " Incorporated", " Corporation", " Corp.", " Companies", " Company",
+               " Co.", " plc", " Limited", " Ltd.")
+
+
+def display_name(name):
+    """A company name in one style for tables and the app: the common name without share-class note, article, or legal
+    form ("Oracle Corporation" -> "Oracle", "Alphabet Inc. (Class A)" -> "Alphabet", "Lilly (Eli)" -> "Eli Lilly")."""
+    text = re.sub(r"\s*\(Class [A-Z]\)$", "", str(name).strip())
+    turned = re.match(r"^(.*) \((The|Eli)\)$", text)             # the source writes "Hershey Company (The)" and "Lilly (Eli)"
+    if turned:
+        text = turned.group(1) if turned.group(2) == "The" else f"{turned.group(2)} {turned.group(1)}"
+    if text.startswith("The "):
+        text = text[4:]
+    if text in KEEP_NAMES:
+        return text
+    for form in LEGAL_FORMS:
+        if text.endswith(form) and len(text) > len(form) + 1:
+            return text[: -len(form)]
+    return text
+
+
 # [engine] exported to the repo by tools/export_engine.py - see the README
 def assign_groups(score, n_groups):
     """Rank ascending by score (ties: by identifier) and cut into n equal-count groups, 1 = lowest.

@@ -42,33 +42,33 @@ z
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <text style="font-size: 7.5px; font-family: 'Inter'; fill: #71717a" transform="translate(24.201087 128.47625)">Q1</text>
-      <text style="font-size: 7.5px; font-family: 'Inter'; fill: #71717a" transform="translate(5.95265 136.554219)">lowest score</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; fill: #71717a" transform="translate(23.949486 128.71625)">Q1</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; fill: #71717a" transform="translate(7.677611 137.19175)">lowest score</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2"/>
      <g id="text_2">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #71717a" x="72.79693" y="128.47625" transform="rotate(-0 72.79693 128.47625)">Q2</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #71717a" x="72.79693" y="128.71625" transform="rotate(-0 72.79693 128.71625)">Q2</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3"/>
      <g id="text_3">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #71717a" x="117" y="128.47625" transform="rotate(-0 117 128.47625)">Q3</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #71717a" x="117" y="128.71625" transform="rotate(-0 117 128.71625)">Q3</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4"/>
      <g id="text_4">
-      <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #71717a" x="161.20307" y="128.47625" transform="rotate(-0 161.20307 128.47625)">Q4</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #71717a" x="161.20307" y="128.71625" transform="rotate(-0 161.20307 128.71625)">Q4</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5"/>
      <g id="text_5">
-      <text style="font-size: 7.5px; font-family: 'Inter'; fill: #71717a" transform="translate(200.258678 128.47625)">Q5</text>
-      <text style="font-size: 7.5px; font-family: 'Inter'; fill: #71717a" transform="translate(181.348717 136.769375)">highest score</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; fill: #71717a" transform="translate(200.761764 128.71625)">Q5</text>
+      <text style="font-size: 8px; font-family: 'Source Sans 3'; fill: #71717a" transform="translate(183.197389 137.19175)">highest score</text>
      </g>
     </g>
    </g>
@@ -129,22 +129,22 @@ L 229.32 119.52
 " style="fill: none; stroke: #e4e4e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_6">
-    <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle" x="28.593861" y="43.993127" transform="rotate(-0 28.593861 43.993127)">14.4%</text>
+    <text style="font-size: 7.5px; font-family: 'Source Sans 3'; text-anchor: middle" x="28.593861" y="43.877111" transform="rotate(-0 28.593861 43.877111)">14.4%</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle" x="72.79693" y="50.915341" transform="rotate(-0 72.79693 50.915341)">13.3%</text>
+    <text style="font-size: 7.5px; font-family: 'Source Sans 3'; text-anchor: middle" x="72.79693" y="50.799325" transform="rotate(-0 72.79693 50.799325)">13.3%</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle" x="117" y="57.815887" transform="rotate(-0 117 57.815887)">12.1%</text>
+    <text style="font-size: 7.5px; font-family: 'Source Sans 3'; text-anchor: middle" x="117" y="57.699871" transform="rotate(-0 117 57.699871)">12.1%</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: middle" x="161.20307" y="53.755547" transform="rotate(-0 161.20307 53.755547)">12.8%</text>
+    <text style="font-size: 7.5px; font-family: 'Source Sans 3'; text-anchor: middle" x="161.20307" y="53.639531" transform="rotate(-0 161.20307 53.639531)">12.8%</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Inter'; text-anchor: middle; fill: #ffffff" x="205.406139" y="24.627159" transform="rotate(-0 205.406139 24.627159)">17.7%</text>
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #ffffff" x="205.406139" y="24.420909" transform="rotate(-0 205.406139 24.420909)">17.7%</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 7.5px; font-family: 'Inter'; text-anchor: start; fill: #71717a" x="14.890909" y="27.169116" transform="rotate(-0 14.890909 27.169116)">Index fund (SPY) 14.9%</text>
+    <text style="font-size: 7.5px; font-family: 'Source Sans 3'; text-anchor: start; fill: #71717a" x="14.890909" y="27.162085" transform="rotate(-0 14.890909 27.162085)">Index fund (SPY) 14.9%</text>
    </g>
   </g>
  </g>
