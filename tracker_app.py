@@ -11,6 +11,7 @@ it, the data are retrieved from Yahoo Finance, FRED and Wikipedia through the en
 """
 import html
 import os
+import sys
 from dataclasses import replace
 from pathlib import Path
 
@@ -18,12 +19,25 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from quantile_alpha import app_data
-from quantile_alpha.engine import (CFG, P, display_name, drawdown_series, market_model, performance_stats, run_backtest,
-                                   satellite_mix)
-
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("QA_APP_DATA", ROOT / "app_data"))
+
+# A new commit on a running server. Streamlit Community Cloud pulls each commit on main into the server that is already
+# running. The server reads this file again, but it can keep the engine it imported earlier and the results it has
+# cached. The app therefore notes when the files of the engine and of the data snapshot were last written. When that
+# time has changed, it imports the engine again and empties its caches.
+WRITTEN = max(f.stat().st_mtime for f in [*(ROOT / "quantile_alpha").glob("*.py"), *DATA_DIR.glob("*")])
+if getattr(sys.modules.get("quantile_alpha"), "written", None) != WRITTEN:
+    for loaded in [loaded for loaded in sys.modules if loaded.split(".")[0] == "quantile_alpha"]:
+        del sys.modules[loaded]
+    st.cache_data.clear()
+    st.cache_resource.clear()
+
+from quantile_alpha import app_data                                                                    # noqa: E402
+from quantile_alpha.engine import (CFG, P, display_name, drawdown_series, market_model,                # noqa: E402
+                                   performance_stats, run_backtest, satellite_mix)
+
+sys.modules["quantile_alpha"].written = WRITTEN
 
 INK, GREY, LIGHT, TILE, RULE, GREEN, ORANGE = "#000000", "#71717A", "#A1A1AA", "#F5F5F7", "#E4E4E7", "#00C805", "#F16034"
 MINUS = "−"

@@ -69,3 +69,5 @@ The app has a screen design of its own. It is a white page with light-grey tiles
 ## Deployment
 
 The app is deployed on Streamlit Community Cloud from the branch `main` of the repository, with `tracker_app.py` as the main file, and every push to `main` redeploys it. Streamlit installs `requirements.txt`, which gives lower bounds, so the server runs the newest package versions. `validation_report.md` records the tests with those versions.
+
+Streamlit pulls a new commit into the server that is already running. That server reads `tracker_app.py` again, but it can keep the engine it imported earlier and the results it has cached. The first lines of the app therefore note when the files of `quantile_alpha/` and of the snapshot were last written. When that time has changed, the app imports the engine again and empties its caches, so the next visitor after a push gets the engine and the snapshot of that commit.
