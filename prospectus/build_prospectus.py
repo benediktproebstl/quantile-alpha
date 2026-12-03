@@ -5,13 +5,16 @@
 Reads   outputs/tables/tab_prospectus_key_figures.csv   every number, with its text "as printed" (notebook, section 12.6)
         outputs/prospectus/px_*.svg                      the six figures (notebook, section 12.6)
         prospectus/details.toml                          group name, members, date, app link: filled in by the group
-        prospectus/template.html, style.css              text and layout
-        static/SourceSerif4-*.ttf, SourceSans3-*.ttf     the typefaces (SIL Open Font License, static/OFL-Source.txt)
+        prospectus/template.html, style.css              text and layout of the PDF
+        prospectus/word_template.html, word_style.css    the same text in a plain layout of paragraphs and tables
+        static/Inter-*.ttf                               the typeface of the PDF (SIL Open Font License, static/OFL.txt)
+        static/SourceSerif4-*.ttf, SourceSans3-*.ttf     the typefaces of the plain layout (static/OFL-Source.txt)
         prospectus/app_screenshot.png                    a picture of the tracker app (tools/app_screenshot.py)
 Writes  prospectus/build/investor_prospectus.html        the page that is printed
+        prospectus/build/investor_prospectus_word.html   the plain page, from which build_word.py sets the Word file
         investor_prospectus.pdf                          cover + 7 content pages, A4
 
-prospectus/build_word.py sets the same page as a Word file, for edits by hand.
+The two templates must carry the same words on the same pages. This script compares them and stops when they differ.
 
 With --submission the cover also shows the student numbers from prospectus/details.local.toml (a file git ignores,
 because this repository is public) and the PDF goes to submission/investor_prospectus.pdf.
@@ -20,7 +23,8 @@ This script calculates no result. It prints the notebook's numbers into the temp
 sentence of the template no longer fits the numbers (see check_claims) or when a page overflows. The PDF is printed
 by a Chromium-based browser in headless mode (Google Chrome, Chromium or Microsoft Edge must be installed).
 """
-import argparse, base64, csv, json, os, re, shutil, subprocess, sys, tempfile, tomllib
+import argparse, base64, csv, html, json, os, re, shutil, subprocess, sys, tempfile, tomllib
+from collections import Counter
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -39,13 +43,19 @@ FIGURE_TEXT = {"cumulative": "Line chart of the value of one dollar in the strat
                "risk": "Scatter chart of average return against volatility for the strategy, the momentum fund SPMO, the index fund, the cap-weighted universe, and the five score groups, with the Sharpe ratios as lines",
                "drawdowns": "Line chart of the loss from the previous high for the strategy and the index fund",
                "montecarlo": "Fan chart of the simulated value of 100,000 dollars over ten years, with the median if the alpha is zero"}
-FONTS = (("SourceSans3-Regular.ttf", "Source Sans 3", "normal", 400), ("SourceSans3-Italic.ttf", "Source Sans 3", "italic", 400),
-         ("SourceSans3-Bold.ttf", "Source Sans 3", "normal", 700), ("SourceSerif4-Semibold.ttf", "Source Serif 4", "normal", 600))
+FONTS = (("Inter-Regular.ttf", "Inter", "normal", 400), ("Inter-Medium.ttf", "Inter", "normal", 500),
+         ("Inter-SemiBold.ttf", "Inter", "normal", 600), ("Inter-Bold.ttf", "Inter", "normal", 700))
+WORD_FONTS = (("SourceSans3-Regular.ttf", "Source Sans 3", "normal", 400), ("SourceSans3-Italic.ttf", "Source Sans 3", "italic", 400),
+              ("SourceSans3-Bold.ttf", "Source Sans 3", "normal", 700), ("SourceSerif4-Semibold.ttf", "Source Serif 4", "normal", 600))
 
-# Where the text sits in its line. Word sets a line of fixed height with four fifths of the height above the baseline.
-# With these two values the browser does the same at the line heights of style.css (about 1.3 times the type size),
-# so the PDF and the Word file (build_word.py) carry their text at the same height.
+# The plain page only. Where the text sits in its line: Word sets a line of fixed height with four fifths of the height
+# above the baseline. With these two values the browser does the same at the line heights of word_style.css (about 1.3
+# times the type size), so the plain page and the Word file (build_word.py) carry their text at the same height.
 BASELINE = "ascent-override: 104%; descent-override: 16%; line-gap-override: 0%;"
+
+# The notebook draws the figures in Source Sans 3. In the PDF their labels are set in Inter like the rest of the page,
+# about half a point smaller because Inter runs wider. The figures themselves are not changed.
+FIGURE_TYPE_SIZES = {"8.5": "8", "8": "7.5", "7": "6.6"}
 
 # the sensitivity table of page 6: label, key of the variant in the key-figure table
 SENSITIVITIES = (("Base case", None), ("Equal weights", "sens_equal"), ("Market value only, no score", "sens_cap"),
@@ -151,11 +161,14 @@ def check_claims(k, v):
     return len(claims)
 
 
-def inline_svg(path, prefix, label):
+def inline_svg(path, prefix, label, typeface=None):
     """A matplotlib SVG as inline markup: no prolog, no fixed size, ids made unique within the document."""
     svg = path.read_text(encoding="utf-8")
     svg = svg[svg.index("<svg"):]
     svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+    if typeface:
+        svg = re.sub(r"font-family: '[^']*'", f"font-family: '{typeface}'", svg)
+        svg = re.sub(r"font-size: ([\d.]+)px", lambda m: f"font-size: {FIGURE_TYPE_SIZES.get(m.group(1), m.group(1))}px", svg)
     svg = re.sub(r'\b(id|clip-path|xlink:href|href)="(url\(#|#)?([^")]+)(\))?"',
                  lambda m: f'{m.group(1)}="{m.group(2) or ""}{prefix}-{m.group(3)}{m.group(4) or ""}"'
                  if (m.group(1) == "id" or m.group(2)) else m.group(0), svg)
@@ -163,13 +176,31 @@ def inline_svg(path, prefix, label):
     return Markup(svg.replace("<svg ", f'<svg role="img" aria-label="{label}" ', 1))
 
 
-def fonts_css():
+def fonts_css(fonts, metrics=""):
     rules = []
-    for name, family, style, weight in FONTS:
+    for name, family, style, weight in fonts:
         data = base64.b64encode((ROOT / "static" / name).read_bytes()).decode("ascii")
-        rules.append(f'@font-face {{ font-family: "{family}"; font-style: {style}; font-weight: {weight}; {BASELINE} '
+        rules.append(f'@font-face {{ font-family: "{family}"; font-style: {style}; font-weight: {weight}; {metrics} '
                      f'src: url("data:font/ttf;base64,{data}") format("truetype"); }}')
     return Markup("\n".join(rules))
+
+
+def page_words(page):
+    """The words each page of a rendered template shows, without its charts, styles and scripts."""
+    page = re.sub(r"<!--.*?-->|<(style|script|svg)\b.*?</\1>", " ", page, flags=re.S)
+    return [Counter(html.unescape(re.sub(r"<[^>]+>", " ", part)).split()) for part in page.split('<section class="page')[1:]]
+
+
+def check_same_words(designed, plain):
+    """The designed page and the plain page (for the Word file) must show the same words on the same pages."""
+    a, b = page_words(designed), page_words(plain)
+    if len(a) != len(b):
+        raise SystemExit(f"template.html has {len(a)} pages and word_template.html has {len(b)}.")
+    for number, (x, y) in enumerate(zip(a, b)):
+        if x != y:
+            only_x, only_y = " ".join((x - y).elements()), " ".join((y - x).elements())
+            raise SystemExit(f"The two templates differ on page {number} (0 is the cover).\n"
+                             f"  only in template.html: {only_x[:400]}\n  only in word_template.html: {only_y[:400]}")
 
 
 def load_details(with_student_numbers=False):
@@ -203,7 +234,8 @@ def load_details(with_student_numbers=False):
 
 def sensitivity_rows(k, v):
     return [{"label": label, "base": key is None, "ret": k["ret_s" if key is None else key],
-             "diff": ("+" + k["lead_pp"]) if key is None else k[key + "_vs_spy"]} for label, key in SENSITIVITIES]
+             "diff": ("+" + k["lead_pp"]) if key is None else k[key + "_vs_spy"],
+             "negative": key is not None and v[key + "_vs_spy"] < 0} for label, key in SENSITIVITIES]
 
 
 def calendar_years(k):
@@ -262,7 +294,8 @@ def main():
     if args.submission and args.pdf == str(ROOT / "investor_prospectus.pdf"):
         args.pdf = str(ROOT / "submission" / "investor_prospectus.pdf")       # never over the public copy
         Path(args.pdf).parent.mkdir(exist_ok=True)
-    top10 = [{"name": k[f"top{i}_name"], "weight": k[f"top{i}_weight"]} for i in range(1, 11)]
+    top10 = [{"name": k[f"top{i}_name"], "weight": k[f"top{i}_weight"],                  # width: the length of the bar
+              "width": round(100 * v[f"top{i}_weight"] / v["top1_weight"], 1)} for i in range(1, 11)]
     sectors = [{"name": k[f"sector_last{i}_name"], "weight": k[f"sector_last{i}_weight"]} for i in range(1, 6)]
     shot = HERE / "app_screenshot.png"
     screenshot = ("data:image/png;base64," + base64.b64encode(shot.read_bytes()).decode("ascii")) if shot.exists() else ""
@@ -271,33 +304,51 @@ def main():
     half = (len(sens) + 1) // 2
     env = Environment(loader=FileSystemLoader(str(HERE)), undefined=StrictUndefined, autoescape=True,
                       trim_blocks=True, lstrip_blocks=True)
-    html = env.get_template("template.html").render(
-        k=k, d=d, draft=bool(missing), missing=missing, top10=top10, sectors=sectors, sens_halves=(sens[:half], sens[half:]),
-        years=calendar_years(k), screenshot=screenshot, members_columns=(d["members"][0::2], d["members"][1::2]),
-        png={name: stem + ".png" for name, stem in FIGURES.items()},
-        fig={name: inline_svg(outputs / "prospectus" / f"{stem}.svg", name, FIGURE_TEXT[name]) for name, stem in FIGURES.items()},
-        css=Markup((HERE / "style.css").read_text(encoding="utf-8")), fonts_css=fonts_css())
+
+    def render(template, stylesheet, fonts, metrics="", typeface=None):
+        return env.get_template(template).render(
+            k=k, d=d, draft=bool(missing), missing=missing, top10=top10, sectors=sectors, sens_halves=(sens[:half], sens[half:]),
+            years=calendar_years(k), screenshot=screenshot, members_columns=(d["members"][0::2], d["members"][1::2]),
+            png={name: stem + ".png" for name, stem in FIGURES.items()},
+            fig={name: inline_svg(outputs / "prospectus" / f"{stem}.svg", name, FIGURE_TEXT[name], typeface) for name, stem in FIGURES.items()},
+            css=Markup((HERE / stylesheet).read_text(encoding="utf-8")), fonts_css=fonts_css(fonts, metrics))
+
+    designed = render("template.html", "style.css", FONTS, typeface="Inter")
+    plain = render("word_template.html", "word_style.css", WORD_FONTS, BASELINE)
+    check_same_words(designed, plain)
     build = HERE / "build"
     build.mkdir(exist_ok=True)
-    page = build / ("investor_prospectus_submission.html" if args.submission else "investor_prospectus.html")
-    page.write_text(html, encoding="utf-8")
-    print(f"key figures: {len(k)} | statements checked against them: {n_claims} | page written: {page.relative_to(ROOT)}")
+    stem = "investor_prospectus_submission" if args.submission else "investor_prospectus"
+    page, word_page = build / f"{stem}.html", build / f"{stem}_word.html"
+    page.write_text(designed, encoding="utf-8")
+    word_page.write_text(plain, encoding="utf-8")
+    print(f"key figures: {len(k)} | statements checked against them: {n_claims} | pages written: {page.relative_to(ROOT)}, "
+          f"{word_page.name} (the same words in a plain layout)")
     if args.html_only:
         return
 
     browser = find_browser(args.chrome)
-    dom = run_browser(browser, ["--dump-dom", page.as_uri()]).stdout
-    found = re.search(r'<pre id="layout-report"[^>]*>(.*?)</pre>', dom, flags=re.S)
-    if not found:
-        raise SystemExit("The browser returned no layout report; the page did not finish loading.")
-    report = json.loads(found.group(1).replace("&quot;", '"'))
-    for p in report["pages"]:
+
+    def layout(of, name, typefaces):
+        """What the browser reports about a page: which of its pages overflow. Stops when a typeface is missing."""
+        dom = run_browser(browser, ["--dump-dom", of.as_uri()]).stdout
+        found = re.search(r'<pre id="layout-report"[^>]*>(.*?)</pre>', dom, flags=re.S)
+        if not found:
+            raise SystemExit(f"The browser returned no layout report for {name}; the page did not finish loading.")
+        report = json.loads(found.group(1).replace("&quot;", '"'))
+        if not report["fonts"]:
+            raise SystemExit(f"{typefaces} not loaded by the browser.")
+        return report["pages"]
+
+    pages = layout(page, "the page", "The typeface Inter was")
+    for p in pages:
         print(f"  page {p['page']}: {'OVERFLOW' if p['overflow'] else 'fits'}, {p['free_mm']:.1f} mm free below the last block")
-    if not report["fonts"]:
-        raise SystemExit("The typefaces Source Serif 4 and Source Sans 3 were not loaded by the browser.")
-    over = [p["page"] for p in report["pages"] if p["overflow"]]
+    over = [p["page"] for p in pages if p["overflow"]]
     if over and not args.layout_work:
         raise SystemExit(f"Content does not fit on page(s) {', '.join(over)}: shorten the text or the layout. No PDF written.")
+    over = [p["page"] for p in layout(word_page, "the plain page", "The typefaces Source Serif 4 and Source Sans 3 were") if p["overflow"]]
+    if over and not args.layout_work:
+        raise SystemExit(f"In the plain layout the content does not fit on page(s) {', '.join(over)}. No PDF written.")
 
     pdf = Path(args.pdf)
     result = run_browser(browser, ["--no-pdf-header-footer", f"--print-to-pdf={pdf}", page.as_uri()])

@@ -73,9 +73,9 @@ A FRED API key is optional. With `FRED_API_KEY` set as an environment variable o
 python prospectus/build_prospectus.py
 ```
 
-The script needs Google Chrome, Chromium, or Microsoft Edge to print the PDF. The group's name, its members, the submission date, and the two links of page 7 are entered in `prospectus/details.toml`. The prospectus is set in Source Serif 4 and Source Sans 3.
+The script needs Google Chrome, Chromium, or Microsoft Edge to print the PDF. The group's name, its members, the submission date, and the two links of page 7 are entered in `prospectus/details.toml`. The prospectus has the look of the app. It is set in Inter on a white page with light-grey tiles, with green for gains and orange for risk. The notebook draws the figures in Source Sans 3, and the build script sets their labels in Inter.
 
-**Word file.** `investor_prospectus.docx` is the same prospectus as a Word file, for edits by hand. `python prospectus/build_word.py` sets it from the page that the build script renders, so its text is not written a second time. It has the same typefaces, which are embedded in the file, the same line breaks, and the same pages as the PDF. We compared the two after converting the Word file with LibreOffice. A number changed in the Word file must also change in the notebook.
+**Word file.** `investor_prospectus.docx` holds the same text in a plain layout of paragraphs and tables, for edits by hand. Word cannot carry the design of the PDF, so the text is kept a second time in `prospectus/word_template.html`, and the build script stops when the two templates do not show the same words on the same pages. `python prospectus/build_word.py` sets the Word file from that plain page, with the same line breaks and the same pages, in Source Serif 4 and Source Sans 3, which are embedded in the file. We compared the two after converting the Word file with LibreOffice. A number changed in the Word file must also change in the notebook.
 
 ```bash
 python prospectus/build_word.py
@@ -108,12 +108,12 @@ More is in `docs/tracker_app.md`.
 | Path | Content |
 |---|---|
 | `Financial_Modeling_Quantile_Alpha.ipynb` | The research notebook with all outputs. It is the single source of truth for the code. |
-| `investor_prospectus.pdf`, `investor_prospectus.docx` | The investor prospectus, a cover and seven pages, and the same pages as a Word file. |
+| `investor_prospectus.pdf`, `investor_prospectus.docx` | The investor prospectus, a cover and seven pages, and its text in a plain layout as a Word file. |
 | `quantile_alpha/engine.py` | The calculation engine, exported from the notebook cells marked `# [engine]`. The tests and the app use it. It is never edited by hand. |
-| `prospectus/` | Text and layout of the prospectus (`template.html`, `style.css`), the group's details (`details.toml`), the picture of the app, and the two build scripts (`build_prospectus.py` for the PDF, `build_word.py` for the Word file). |
+| `prospectus/` | Text and layout of the prospectus (`template.html`, `style.css`), the same text in a plain layout for the Word file (`word_template.html`, `word_style.css`), the group's details (`details.toml`), the picture of the app, and the two build scripts (`build_prospectus.py` for the PDF, `build_word.py` for the Word file). |
 | `tracker_app.py`, `.streamlit/config.toml` | The Streamlit app and its theme. |
 | `quantile_alpha/app_data.py`, `tools/make_app_snapshot.py`, `app_data/` | The app's data, which are the download through the engine, the part a backtest reads, and the stored snapshot. |
-| `static/` | The typefaces, all under the SIL Open Font License. Source Serif 4 and Source Sans 3 are used by the prospectus and its figures, and Inter by the app. |
+| `static/` | The typefaces, all under the SIL Open Font License. Inter is used by the prospectus and the app. Source Serif 4 and Source Sans 3 are used by the Word file and by the figures the notebook draws. |
 | `tests/test_engine.py` | 46 tests on small made-up data sets, exported from the notebook cell marked `# [tests]`. |
 | `tests/test_app_data.py`, `tests/test_tracker_app.py` | 23 tests of the app. Its data files give the same backtest as the full data, its first page shows the engine's figures, and every control runs. |
 | `tools/export_engine.py` | Exports the engine and its tests again after the notebook was changed. |

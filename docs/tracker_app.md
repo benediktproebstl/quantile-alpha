@@ -64,7 +64,7 @@ The app reads five environment variables. `QA_APP_DATA` names another snapshot f
 
 ## Design
 
-The app has a screen design of its own. It is a white page with light-grey tiles, a hairline border, rounded corners, and the typeface Inter, with green for gains and progress and orange for losses. The light theme is fixed in `.streamlit/config.toml`, the layout is one column of at most 900 pixels, and Streamlit's own menu is hidden. Inter is served from `static/` (SIL Open Font License, `static/OFL.txt`).
+The app and the prospectus share one design. It is a white page with light-grey tiles, a hairline border, rounded corners, and the typeface Inter, with green for gains and progress and orange for losses. The light theme is fixed in `.streamlit/config.toml`, the layout is one column of at most 900 pixels, and Streamlit's own menu is hidden. Inter is served from `static/` (SIL Open Font License, `static/OFL.txt`).
 
 ## Deployment
 

@@ -1,4 +1,5 @@
-The typefaces of the investor prospectus: Source Sans 3 (SourceSans3-Regular.ttf, SourceSans3-Italic.ttf,
+The typefaces of the Word file of the investor prospectus and of the figures the notebook draws:
+Source Sans 3 (SourceSans3-Regular.ttf, SourceSans3-Italic.ttf,
 SourceSans3-Bold.ttf) and Source Serif 4 (SourceSerif4-Semibold.ttf).
 
 © 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’

@@ -1,22 +1,24 @@
-"""Set the investor prospectus as a Word file, page for page like the PDF, so that it can be edited by hand.
+"""Set the text of the investor prospectus as a Word file in a plain layout, so that it can be edited by hand.
 
-    python prospectus/build_prospectus.py        # first: writes the page (prospectus/build/investor_prospectus.html) and the PDF
+    python prospectus/build_prospectus.py        # first: writes the plain page (prospectus/build/investor_prospectus_word.html) and the PDF
     python prospectus/build_word.py              # then: writes investor_prospectus.docx
 
-With --submission it reads the page with the student numbers (prospectus/build/investor_prospectus_submission.html,
+With --submission it reads the plain page with the student numbers (prospectus/build/investor_prospectus_submission_word.html,
 written by build_prospectus.py --submission) and writes submission/investor_prospectus.docx.
 
-How it works. The text of the Word file is not written a second time. It is read from the page that the template
-renders. A headless browser lays the page out, and a short script in the page reports every paragraph, table, and
-picture with its position, size, type, text, and lines. This script writes the same blocks into a Word file, with the
-same typefaces and sizes, the same line heights and distances, tables with the same column widths, and the charts as
-the PNG files of outputs/prospectus. The two typefaces are embedded in the file.
+How it works. Word cannot carry the design of the PDF, with its tiles and its grid. The Word file is therefore set
+from a plain page of paragraphs and tables (word_template.html, word_style.css), and build_prospectus.py checks that
+this page shows the same words on the same pages as the PDF. A headless browser lays the plain page out, and a short
+script in the page reports every paragraph, table, and picture with its position, size, type, text, and lines. This
+script writes the same blocks into a Word file, with the same typefaces and sizes, the same line heights and
+distances, tables with the same column widths, and the charts as the PNG files of outputs/prospectus. The two
+typefaces are embedded in the file.
 
-Three things keep the two files alike. Word sets a line of fixed height with four fifths of the height above the
-baseline, and build_prospectus.py tells the browser to do the same. Word is given a line length for every paragraph
-at which it breaks the lines where the browser broke them (see fit). And the heights of table rows are passed on the
-way Word counts the lines between rows (see table_xml). We compared the result with the PDF after converting the
-Word file with LibreOffice. The file was not opened in Microsoft Word.
+Three things keep the Word file like the plain page. Word sets a line of fixed height with four fifths of the height
+above the baseline, and build_prospectus.py tells the browser to do the same. Word is given a line length for every
+paragraph at which it breaks the lines where the browser broke them (see fit). And the heights of table rows are
+passed on the way Word counts the lines between rows (see table_xml). We compared the result with a PDF of the plain
+page after converting the Word file with LibreOffice. The file was not opened in Microsoft Word.
 
 Edits made in Word. A number changed in the Word file must also change in the notebook, because the notebook must
 reproduce every number. After an edit, check that the file still has a cover and seven pages.
@@ -247,7 +249,7 @@ def fit(p, runs):
     Word and the browser measure the same letters a few hundredths of a point apart, which is enough to move a word
     to the other line where a line is nearly full. So Word is given a line length that lies clear of both cases: every
     line of the browser fits with room to spare, and the first word of the next line does not fit. The page leaves
-    2 points free at the right of every text block for this (style.css). Where no such length exists, Word is told
+    2 points free at the right of every text block for this (word_style.css). Where no such length exists, Word is told
     to break the line with a line break. -> (indent from the right in points, places of the line breaks in the text)
     """
     lines, room = p.get("ln") or [], p.get("pr", 0.0)
@@ -622,7 +624,7 @@ def main():
     ap.add_argument("--layout-json", default=None, help="also write the layout the browser reported to this file")
     args = ap.parse_args()
 
-    page = HERE / "build" / ("investor_prospectus_submission.html" if args.submission else "investor_prospectus.html")
+    page = HERE / "build" / ("investor_prospectus_submission_word.html" if args.submission else "investor_prospectus_word.html")
     if not page.exists():
         raise SystemExit(f"{page.relative_to(ROOT)} is missing: run prospectus/build_prospectus.py{' --submission' if args.submission else ''} first.")
     target = Path(args.docx) if args.docx else ROOT / ("submission" if args.submission else "") / "investor_prospectus.docx"

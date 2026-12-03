@@ -1,0 +1,172 @@
+/* Investor prospectus, the plain page from which the Word file is set: the look of a fund document.
+   White page, square corners, tables and thin rules, headings in Source Serif 4, text and figures in Source Sans 3.
+   Colour is kept for the charts and for the risk notices.
+
+   The page is built from paragraphs and tables only, with every size in points or millimetres, type sizes in half
+   points, fixed line heights, and kerning and ligatures off. These are the things a Word document can state as well,
+   so prospectus/build_word.py can set the same page in Word (see there). */
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --ink: #000000;
+  --grey: #5F5F66;
+  --rule: #C9C9CE;
+  --risk: #C2410C;
+  /* the type scale: size and line height of running text, of secondary text, of tables, of notes, and of the small print */
+  --body: 9.5pt;       --body-lh: 12.5pt;
+  --second: 9pt;   --second-lh: 11.5pt;
+  --table: 8.5pt;    --table-lh: 11pt;
+  --tabletext: 8pt;  --tabletext-lh: 10pt;
+  --note: 7.5pt;     --note-lh: 10pt;
+  --fine: 7pt;       --fine-lh: 9pt;
+  --gap: 13pt;       /* space above a new block; pages with room to spare are set a little wider, the two full pages closer */
+}
+.page[data-page="1"] { --gap: 20pt; }
+.page[data-page="2"] { --gap: 18pt; }
+.page[data-page="5"] { --gap: 16pt; }
+.page[data-page="3"] { --gap: 10pt; }
+.page[data-page="7"] { --gap: 11pt; }
+
+* { box-sizing: border-box; font-variant-numeric: normal !important; font-feature-settings: "calt" 0, "liga" 0, "clig" 0, "kern" 0 !important; }
+
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+
+body {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--body);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  font-kerning: none;
+  font-variant-ligatures: none;
+  hyphens: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- page frame ---------- */
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  padding: 20mm;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  background: #FFFFFF;
+}
+.page:last-of-type { page-break-after: auto; break-after: auto; }
+
+.page-body { height: 257mm; overflow: hidden; }
+
+.page-header {
+  position: absolute;
+  left: 20mm; right: 20mm; top: 9mm;
+  margin: 0; padding: 0 0 4pt; border-bottom: 0.5pt solid var(--ink);
+  font-size: 7.5pt; line-height: 10pt; color: var(--grey);
+}
+.page-footer {
+  position: absolute;
+  left: 20mm; right: 20mm; bottom: 10.5mm;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 7.5pt; line-height: 10pt; color: var(--grey);
+}
+.page-footer b { color: var(--ink); font-weight: 700; }
+
+/* ---------- type ---------- */
+
+h1, h2, .strip .value { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: 0; }
+h1 { font-size: 17pt; line-height: 22pt; margin: 0 0 6pt; }
+h1 .num { display: inline-block; width: 9mm; }
+h2 { font-size: 11pt; line-height: 14pt; margin: 0 0 3pt; }
+h3 { font-size: var(--body); line-height: var(--body-lh); font-weight: 700; margin: 0 0 1.5pt; }
+h3 .num { display: inline-block; width: 5mm; }
+p { margin: 0 0 4pt; }
+p, h1, h2, h3, table.data.text td, table.data.text th, table.data.facts td { padding-right: 2pt; }   /* see build_word.py: room for Word */
+.lead { font-size: 10.5pt; line-height: 14pt; margin-bottom: 8pt; }
+.note, td.box p.note { font-size: var(--note); line-height: var(--note-lh); color: var(--grey); margin-bottom: 3pt; }
+.cap { margin-top: 3pt; }
+.nowrap { white-space: nowrap; }
+b, strong { font-weight: 700; }
+i, em { font-style: italic; }
+a { color: inherit; text-decoration: none; }
+sup { font-size: 5.5pt; line-height: 0; vertical-align: baseline; position: relative; top: -3pt; }
+.gap { margin-top: var(--gap); }
+.gap-s { margin-top: 6pt; }
+.sep { border-top: 0.5pt solid var(--rule); padding-top: 3pt; margin-top: 3pt; }
+
+/* ---------- tables: every table is fixed, with square cells ---------- */
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; margin: 0; }
+td, th { padding: 0; border: 0; text-align: left; vertical-align: top; font-weight: 400; }
+td > :last-child { margin-bottom: 0; }
+
+/* layout tables: columns of text, 6 mm apart */
+col.gut { width: 6mm; }
+td.ruled { border-top: 0.75pt solid var(--ink); padding-top: 4pt; }
+
+/* boxes: a cell with a border */
+td.box { border: 0.75pt solid var(--ink); padding: 3mm 3.6mm; }
+td.box.risk { border: 1pt solid var(--risk); }
+td.box.risk h2 { color: var(--risk); }
+td.box p, td.ruled p { font-size: var(--second); line-height: var(--second-lh); }
+td.ruled p.note { font-size: var(--note); line-height: var(--note-lh); }
+td.ruled h3 { font-size: var(--second); line-height: var(--second-lh); }
+
+/* data tables: one header style, hairlines between the rows */
+table.data th {
+  font-size: var(--table); line-height: var(--table-lh); font-weight: 700; text-align: right;
+  padding: 0 0 3pt 3mm; border-bottom: 0.75pt solid var(--ink); vertical-align: bottom;
+}
+table.data td { font-size: var(--table); line-height: var(--table-lh); padding: 3pt 0 3pt 3mm; border-bottom: 0.5pt solid var(--rule); text-align: right; }
+table.data th:first-child, table.data td:first-child { text-align: left; padding-left: 0; }
+table.data.text td, table.data.text th { text-align: left; }
+table.data.text td, table.data.text th { font-size: var(--tabletext); line-height: var(--tabletext-lh); }
+table.data.text td { padding-top: 2.25pt; padding-bottom: 2.25pt; }
+table.data.text td:first-child { font-weight: 700; }
+table.data.facts td { text-align: left; }
+table.data.facts td:first-child { color: var(--grey); }
+table.data.compact td { padding-top: 2.5pt; padding-bottom: 2.5pt; }
+table.data.compact td:last-child { font-weight: 700; }
+table.data.years th, table.data.years td { padding-left: 0; }
+table.data.holdings td { padding-top: 2.5pt; padding-bottom: 2.5pt; }
+table.data.holdings td:first-child { color: var(--grey); }
+table.data.holdings td:nth-child(2) { text-align: left; padding-left: 0; }
+table.data tr.total td, table.data tr.base td { font-weight: 700; }
+
+/* headline figures: one strip of four columns */
+table.strip td { padding: 5pt 0 5pt 3.2mm; border-left: 0.5pt solid var(--rule); border-top: 0.75pt solid var(--ink); border-bottom: 0.5pt solid var(--rule); }
+table.strip td:first-child { padding-left: 0; border-left: 0; }
+.strip p { margin: 0; padding-right: 0; }
+.strip .label, .strip .sub { font-size: var(--note); line-height: var(--note-lh); color: var(--grey); }
+.strip .value { font-size: 17pt; line-height: 22pt; }
+
+/* ---------- figures ---------- */
+
+.chart svg { display: block; width: 100%; height: auto; }
+.dense p { font-size: var(--second); line-height: var(--second-lh); margin: 0; }
+.dense p.row { margin-top: 5pt; }
+.shot { margin-bottom: 4pt; }
+.shot img { display: block; width: 100%; height: auto; border: 0.5pt solid var(--rule); }
+.shot.empty { height: 37mm; border: 0.5pt solid var(--rule); color: var(--grey); font-size: 7pt; text-align: center; }
+
+/* ---------- cover ---------- */
+
+.cover .page-body { display: flex; flex-direction: column; }
+.cover table.facts { margin-top: auto; }
+.cover .mark { font-size: 9pt; color: var(--grey); padding-bottom: 4pt; border-bottom: 0.5pt solid var(--ink); margin: 0; }
+.cover h1 { font-size: 44pt; line-height: 65pt; margin: 57.7mm 0 2.4mm; }
+.cover .subtitle { font-size: 14pt; line-height: 20pt; color: var(--grey); margin: 0; }
+.cover table.facts td { font-size: 9pt; line-height: 12pt; padding-top: 4.5pt; padding-bottom: 4.5pt; }
+.cover table.facts tr:first-child td { border-top: 0.75pt solid var(--ink); }
+.cover table.facts p { margin: 0 0 1.5pt; }
+.cover table.facts i { font-style: normal; color: var(--grey); }
+.cover .legal { margin-top: 4mm; }
+.todo { color: var(--grey); font-style: italic; }
+
+/* ---------- small print on the last page ---------- */
+
+.fine p { font-size: var(--fine); line-height: var(--fine-lh); margin-bottom: 2.5pt; }
+.fine h2 { margin-bottom: 2pt; }
+.refs a, .tracker a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 1.5px; }

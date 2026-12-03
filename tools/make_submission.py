@@ -8,7 +8,7 @@ numbers. The numbers are kept in prospectus/details.local.toml, a file git ignor
 * builds the prospectus once more with the numbers on the cover     -> submission/investor_prospectus.pdf
 * copies the executed notebook and adds the numbers to the table at
   its top; nothing else in the notebook is touched                  -> submission/Financial_Modeling_Quantile_Alpha.ipynb
-* sets the same prospectus as a Word file, for edits by hand         -> submission/investor_prospectus.docx
+* sets its text as a Word file in a plain layout, for edits by hand  -> submission/investor_prospectus.docx
 
 The first two are the files for Moodle. The folder submission/ is ignored by git as well.
 """
