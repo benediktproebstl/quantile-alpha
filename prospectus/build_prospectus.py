@@ -6,10 +6,12 @@ Reads   outputs/tables/tab_prospectus_key_figures.csv   every number, with its t
         outputs/prospectus/px_*.svg                      the six figures (notebook, section 12.6)
         prospectus/details.toml                          group name, members, date, app link: filled in by the group
         prospectus/template.html, style.css              text and layout
-        static/Inter-*.ttf                               the typeface (shared with the tracker app)
+        static/SourceSerif4-*.ttf, SourceSans3-*.ttf     the typefaces (SIL Open Font License, static/OFL-Source.txt)
         prospectus/app_screenshot.png                    a picture of the tracker app (tools/app_screenshot.py)
 Writes  prospectus/build/investor_prospectus.html        the page that is printed
         investor_prospectus.pdf                          cover + 7 content pages, A4
+
+prospectus/build_word.py sets the same page as a Word file, for edits by hand.
 
 With --submission the cover also shows the student numbers from prospectus/details.local.toml (a file git ignores,
 because this repository is public) and the PDF goes to submission/investor_prospectus.pdf.
@@ -31,13 +33,19 @@ MINUS = "\u2212"
 
 FIGURES = {"cumulative": "px_cumulative_performance", "years": "px_calendar_years", "groups": "px_score_groups",
            "risk": "px_risk_return", "drawdowns": "px_drawdowns", "montecarlo": "px_monte_carlo"}
-FIGURE_TEXT = {"cumulative": "Line chart of the value of one dollar in the strategy, the real fund on the same index, the S&P 500 index fund, and the cap-weighted universe",
+FIGURE_TEXT = {"cumulative": "Line chart of the value of one dollar in the strategy, the momentum fund SPMO, the S&P 500 index fund, and the cap-weighted universe",
                "years": "Bar chart of the strategy's return minus the index fund's return for each calendar year",
                "groups": "Bar chart of the average return a year of the five momentum score groups",
-               "risk": "Scatter chart of average return against volatility for the strategy, the real fund, the index fund, the cap-weighted universe, and the five score groups, with the Sharpe ratios as lines",
+               "risk": "Scatter chart of average return against volatility for the strategy, the momentum fund SPMO, the index fund, the cap-weighted universe, and the five score groups, with the Sharpe ratios as lines",
                "drawdowns": "Line chart of the loss from the previous high for the strategy and the index fund",
                "montecarlo": "Fan chart of the simulated value of 100,000 dollars over ten years, with the median if the alpha is zero"}
-FONTS = (("Inter-Regular.ttf", 400), ("Inter-Medium.ttf", 500), ("Inter-SemiBold.ttf", 600), ("Inter-Bold.ttf", 700))
+FONTS = (("SourceSans3-Regular.ttf", "Source Sans 3", "normal", 400), ("SourceSans3-Italic.ttf", "Source Sans 3", "italic", 400),
+         ("SourceSans3-Bold.ttf", "Source Sans 3", "normal", 700), ("SourceSerif4-Semibold.ttf", "Source Serif 4", "normal", 600))
+
+# Where the text sits in its line. Word sets a line of fixed height with four fifths of the height above the baseline.
+# With these two values the browser does the same at the line heights of style.css (about 1.3 times the type size),
+# so the PDF and the Word file (build_word.py) carry their text at the same height.
+BASELINE = "ascent-override: 104%; descent-override: 16%; line-gap-override: 0%;"
 
 # the sensitivity table of page 6: label, key of the variant in the key-figure table
 SENSITIVITIES = (("Base case", None), ("Equal weights", "sens_equal"), ("Market value only, no score", "sens_cap"),
@@ -84,20 +92,28 @@ def check_claims(k, v):
         ("only the top score group stands out", v["q5_ret"] == max(v[f"q{i}_ret"] for i in range(1, 6)) and abs(v["spread_t"]) < 1.96),
         ("the bootstrap interval of the lead includes zero", v["boot_low"] < 0 < v["boot_high"]),
         ("the strategy beats random selection", v["random_pctile"] >= 0.95),
-        ("backtest and real fund agree", abs(v["spmo_backtest"] - v["spmo_fund"]) < 0.01 and v["spmo_corr"] > 0.95),
+        ("backtest and momentum fund agree", abs(v["spmo_backtest"] - v["spmo_fund"]) < 0.01 and v["spmo_corr"] > 0.95),
         ("the simulated median is above the index fund's", v["mc_median_s"] > v["mc_median_b"] > v["mc_start"]),
         ("clustered recessions make deep losses more likely", v["mc_dd30"] > v["mc_dd30_coin"]),
         ("without alpha the strategy is more likely to end behind", v["mc_behind"] < v["mc_behind0"]),
-        ("coverage improves over the sample and some gates fail", v["coverage_first"] < v["coverage_last"] and v["gates_passed"] < v["gates_total"]),
+        ("coverage improves over the sample, and three of the nine data-quality thresholds are missed, each below its target",
+         v["coverage_first"] < v["coverage_last"] and v["gates_missed"] == 3 and v["gates_total"] == 9
+         and v["gates_passed"] + v["gates_missed"] == v["gates_total"] and v["gate_names_min"] < v["gate_names_target"]
+         and v["gate_coverage_min"] < v["gate_target"] and v["gate_shares_first"] < v["gate_target"]),
         ("the strategy lagged in all five worst months for high scores", v["worst_rel_count"] == 5),
         ("some positions are smaller than one share", v["retail_below_one"] > 0),
         ("the rule is the one described in words", v["rule_lookback"] == 12 and v["rule_skip"] == 1 and k["rule_fraction"] == "fifth"
          and k["rule_trades_per_year"] == "twice" and abs(v["rule_buffer"] - 0.20) < 1e-12),
-        ("the ten largest holdings are listed in order", all(v[f"top{i}_weight"] >= v[f"top{i + 1}_weight"] for i in range(1, 10))),
-        ("the largest position is above the weight limit at the trade", v["top1_weight"] > v["weight_limit"]),
+        ("the ten largest holdings are listed in order, and none of the target weights is above the limit",
+         all(v[f"top{i}_weight"] >= v[f"top{i + 1}_weight"] for i in range(1, 10)) and v["top1_weight"] <= v["weight_limit"] + 1e-9),
+        ("the ten target weights add up to the total printed, which is close to the share after the trade",
+         abs(sum(v[f"top{i}_weight"] for i in range(1, 11)) - v["top10_set"]) < 1e-9 and abs(v["top10_set"] - v["top10_last"]) < 0.03),
+        ("between trades the largest position rose above the limit", v["max_weight_reached"] > v["weight_limit"]),
+        ("the five largest sectors are listed in order", all(v[f"sector_last{i}_weight"] >= v[f"sector_last{i + 1}_weight"] for i in range(1, 5))),
         ("the deepest fall of the sample lies within a third", abs(v["mdd_s"]) < 1 / 3),
-        ("the satellite is a fifth, and the fall quoted from S&P costs the whole about that share of it",
-         abs(v["sat_share"] - 0.2) < 1e-12 and abs(v["sat_worst_pts"] - v["sat_share"] * abs(v["ext_index_fall"])) < 1e-9),
+        ("the satellite is a fifth, and in the fall quoted from S&P it deepens the loss of the whole by its share of the extra fall",
+         abs(v["sat_share"] - 0.2) < 1e-12
+         and abs(v["sat_extra_pts"] - v["sat_share"] * (abs(v["ext_index_fall"]) - abs(v["ext_sp500_fall"]))) < 1e-9),
         ("the weights are more concentrated than the universe's", v["holdings_eff"] < v["holdings_eff_uni"] < v["holdings_avg"]),
         ("the Sharpe difference is within chance", v["sharpe_boot_low"] < 0 < v["sharpe_boot_high"] and v["sharpe_diff"] > 0),
         ("the interval of beta includes one", v["beta_ci_low"] < 1 < v["beta_ci_high"]),
@@ -117,6 +133,17 @@ def check_claims(k, v):
          and v["ext_index_vol"] > v["ext_sp500_vol"] and abs(v["ext_index_fall"]) > abs(v["ext_sp500_fall"])),
         ("the median without alpha is below the index fund's", v["mc_median_s0"] < v["mc_median_b"]),
         ("the engine has the 46 tests that the AI disclosure names", v["tests"] == 46),
+        ("average and compounded return of the strategy print the same, so 'also' holds", k["cagr_s"] == k["ret_s"] and v["cagr_spy"] < v["ret_spy"]),
+        ("with an alpha of zero a deep fall is more likely than for the index fund, and losses are more likely than with the historical alpha",
+         v["mc_dd30_zero"] > v["mc_dd30_index"] and v["mc_dd30_zero"] > v["mc_dd30"] and v["mc_loss1_zero"] > v["mc_loss1"]
+         and v["mc_loss3_zero"] > v["mc_loss3"] and v["mc_loss10_zero"] > v["mc_loss10"]),
+        ("equal weights cost about the same to trade as weights by size", abs(v["sens_equal_cost"] - v["cost_pa"]) < 0.0005),
+        ("one of the eleven changes shown turns the excess return negative, and it is equal weights",
+         v["sens_shown"] == len(SENSITIVITIES) - 1 and v["sens_negative"] == 1
+         and sum(v[key + "_vs_spy"] < 0 for _, key in SENSITIVITIES if key) == 1 and abs(v["sens_equal_gap"] + v["sens_equal_vs_spy"]) < 1e-12),
+        ("the share counts left out before the reporting gap move the return by less than the bound printed", abs(v["sens_edge_bound"]) < 0.01),
+        ("the running header names the last day of the sample", str(v["sample_last_day"]).startswith(str(v["sample_last"]))),
+        ("the three largest contributors of 2024 are named with their returns", k["y2024_top_names"].count(",") == 2 and 0 < v["y2024_top_share"] < 1),
     ]
     failed = [text for text, holds in claims if not holds]
     if failed:
@@ -138,9 +165,9 @@ def inline_svg(path, prefix, label):
 
 def fonts_css():
     rules = []
-    for name, weight in FONTS:
+    for name, family, style, weight in FONTS:
         data = base64.b64encode((ROOT / "static" / name).read_bytes()).decode("ascii")
-        rules.append(f'@font-face {{ font-family: "Inter"; font-style: normal; font-weight: {weight}; '
+        rules.append(f'@font-face {{ font-family: "{family}"; font-style: {style}; font-weight: {weight}; {BASELINE} '
                      f'src: url("data:font/ttf;base64,{data}") format("truetype"); }}')
     return Markup("\n".join(rules))
 
@@ -175,14 +202,8 @@ def load_details(with_student_numbers=False):
 
 
 def sensitivity_rows(k, v):
-    rows = [{"label": label, "base": key is None, "ret": k["ret_s" if key is None else key],
-             "diff": ("+" + k["lead_pp"]) if key is None else k[key + "_vs_spy"],
-             "value": v["lead_pp"] if key is None else v[key + "_vs_spy"]} for label, key in SENSITIVITIES]
-    top = max(r["value"] for r in rows)                       # the bars share one scale; the axis sits at 28% of the cell
-    for r in rows:
-        r["pos"] = round(max(r["value"], 0.0) / top * 100, 1)
-        r["neg"] = round(min(max(-r["value"], 0.0) / (top * 28 / 72) * 100, 100), 1)
-    return rows
+    return [{"label": label, "base": key is None, "ret": k["ret_s" if key is None else key],
+             "diff": ("+" + k["lead_pp"]) if key is None else k[key + "_vs_spy"]} for label, key in SENSITIVITIES]
 
 
 def calendar_years(k):
@@ -241,9 +262,8 @@ def main():
     if args.submission and args.pdf == str(ROOT / "investor_prospectus.pdf"):
         args.pdf = str(ROOT / "submission" / "investor_prospectus.pdf")       # never over the public copy
         Path(args.pdf).parent.mkdir(exist_ok=True)
-    top = v["top1_weight"]
-    top10 = [{"name": k[f"top{i}_name"], "weight": k[f"top{i}_weight"], "width": round(v[f"top{i}_weight"] / top * 100, 1)}
-             for i in range(1, 11)]
+    top10 = [{"name": k[f"top{i}_name"], "weight": k[f"top{i}_weight"]} for i in range(1, 11)]
+    sectors = [{"name": k[f"sector_last{i}_name"], "weight": k[f"sector_last{i}_weight"]} for i in range(1, 6)]
     shot = HERE / "app_screenshot.png"
     screenshot = ("data:image/png;base64," + base64.b64encode(shot.read_bytes()).decode("ascii")) if shot.exists() else ""
 
@@ -252,8 +272,9 @@ def main():
     env = Environment(loader=FileSystemLoader(str(HERE)), undefined=StrictUndefined, autoescape=True,
                       trim_blocks=True, lstrip_blocks=True)
     html = env.get_template("template.html").render(
-        k=k, d=d, draft=bool(missing), missing=missing, top10=top10, sens_halves=(sens[:half], sens[half:]), years=calendar_years(k),
-        screenshot=screenshot,
+        k=k, d=d, draft=bool(missing), missing=missing, top10=top10, sectors=sectors, sens_halves=(sens[:half], sens[half:]),
+        years=calendar_years(k), screenshot=screenshot, members_columns=(d["members"][0::2], d["members"][1::2]),
+        png={name: stem + ".png" for name, stem in FIGURES.items()},
         fig={name: inline_svg(outputs / "prospectus" / f"{stem}.svg", name, FIGURE_TEXT[name]) for name, stem in FIGURES.items()},
         css=Markup((HERE / "style.css").read_text(encoding="utf-8")), fonts_css=fonts_css())
     build = HERE / "build"
@@ -272,8 +293,8 @@ def main():
     report = json.loads(found.group(1).replace("&quot;", '"'))
     for p in report["pages"]:
         print(f"  page {p['page']}: {'OVERFLOW' if p['overflow'] else 'fits'}, {p['free_mm']:.1f} mm free below the last block")
-    if not report["inter"]:
-        raise SystemExit("The typeface Inter was not loaded by the browser.")
+    if not report["fonts"]:
+        raise SystemExit("The typefaces Source Serif 4 and Source Sans 3 were not loaded by the browser.")
     over = [p["page"] for p in report["pages"] if p["overflow"]]
     if over and not args.layout_work:
         raise SystemExit(f"Content does not fit on page(s) {', '.join(over)}: shorten the text or the layout. No PDF written.")
