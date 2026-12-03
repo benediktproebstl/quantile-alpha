@@ -43,7 +43,7 @@ One limit of the data matters more than the others. Yahoo Finance no longer carr
 
 ## Run it
 
-**Google Colab.** [Open the notebook in Colab](https://colab.research.google.com/github/benediktproebstl/quantile-alpha/blob/main/Financial_Modeling_Quantile_Alpha.ipynb) and choose *Runtime*, then *Run all*. No key, no data file, and no installation are needed. A full run takes about ten to twenty minutes, and most of that time goes into the Yahoo downloads. The run saved in the repository was made on 2 December 2026 outside Colab with the package versions of `requirements-dev.txt`. Section 12.6 of the notebook ends with a check that compares a later run with the 318 key figures of that run.
+**Google Colab.** [Open the notebook in Colab](https://colab.research.google.com/github/benediktproebstl/quantile-alpha/blob/main/Financial_Modeling_Quantile_Alpha.ipynb) and choose *Runtime*, then *Run all*. No key, no data file, and no installation are needed. A full run takes about ten to twenty minutes, and most of that time goes into the Yahoo downloads. The run saved in the repository was made on 3 December 2026 outside Colab, on the data downloaded on 2 December 2026 and with the package versions of `requirements-dev.txt`. Section 12.6 of the notebook ends with a check that compares a later run with the 352 key figures of that run.
 
 **Your own computer.**
 
@@ -67,15 +67,21 @@ A FRED API key is optional. With `FRED_API_KEY` set as an environment variable o
 
 ## The investor prospectus
 
-`investor_prospectus.pdf` has a cover and seven pages. It is built from what the notebook writes. These are the six figures in `outputs/prospectus/` and the table `outputs/tables/tab_prospectus_key_figures.csv`. The table holds 318 key figures, each with the notebook section or the outside source it comes from, and they cover every number the prospectus prints. The build script calculates nothing. It stops if one of 42 statements in the text no longer fits the numbers, or if a page overflows.
+`investor_prospectus.pdf` has a cover and seven pages. It is built from what the notebook writes. These are the six figures in `outputs/prospectus/` and the table `outputs/tables/tab_prospectus_key_figures.csv`. The table holds 352 key figures, each with the notebook section or the outside source it comes from, and they cover every number the prospectus prints. The build script calculates nothing. It stops if one of 51 statements in the text no longer fits the numbers, or if a page overflows.
 
 ```bash
 python prospectus/build_prospectus.py
 ```
 
-The script needs Google Chrome, Chromium, or Microsoft Edge to print the PDF. The group's name, its members, the submission date, and the two links of page 7 are entered in `prospectus/details.toml`.
+The script needs Google Chrome, Chromium, or Microsoft Edge to print the PDF. The group's name, its members, the submission date, and the two links of page 7 are entered in `prospectus/details.toml`. The prospectus is set in Source Serif 4 and Source Sans 3.
 
-**Student numbers.** This repository is public, so the notebook and the prospectus in it name the group members without their student numbers. The numbers are kept in `prospectus/details.local.toml`, which git ignores. `python tools/make_submission.py` writes the two files for Moodle, with the numbers, into `submission/`, which git ignores as well.
+**Word file.** `investor_prospectus.docx` is the same prospectus as a Word file, for edits by hand. `python prospectus/build_word.py` sets it from the page that the build script renders, so its text is not written a second time. It has the same typefaces, which are embedded in the file, the same line breaks, and the same pages as the PDF. We compared the two after converting the Word file with LibreOffice. A number changed in the Word file must also change in the notebook.
+
+```bash
+python prospectus/build_word.py
+```
+
+**Student numbers.** This repository is public, so the notebook and the prospectus in it name the group members without their student numbers. The numbers are kept in `prospectus/details.local.toml`, which git ignores. `python tools/make_submission.py` writes the two files for Moodle, with the numbers, into `submission/`, which git ignores as well, and the Word file next to them.
 
 ## The tracker app
 
@@ -102,22 +108,21 @@ More is in `docs/tracker_app.md`.
 | Path | Content |
 |---|---|
 | `Financial_Modeling_Quantile_Alpha.ipynb` | The research notebook with all outputs. It is the single source of truth for the code. |
-| `investor_prospectus.pdf` | The investor prospectus, a cover and seven pages. |
+| `investor_prospectus.pdf`, `investor_prospectus.docx` | The investor prospectus, a cover and seven pages, and the same pages as a Word file. |
 | `quantile_alpha/engine.py` | The calculation engine, exported from the notebook cells marked `# [engine]`. The tests and the app use it. It is never edited by hand. |
-| `prospectus/` | Text and layout of the prospectus (`template.html`, `style.css`), the group's details (`details.toml`), the picture of the app, and the build script. |
+| `prospectus/` | Text and layout of the prospectus (`template.html`, `style.css`), the group's details (`details.toml`), the picture of the app, and the two build scripts (`build_prospectus.py` for the PDF, `build_word.py` for the Word file). |
 | `tracker_app.py`, `.streamlit/config.toml` | The Streamlit app and its theme. |
 | `quantile_alpha/app_data.py`, `tools/make_app_snapshot.py`, `app_data/` | The app's data, which are the download through the engine, the part a backtest reads, and the stored snapshot. |
-| `static/` | The typeface Inter (SIL Open Font License), used by the prospectus, its figures, and the app. |
+| `static/` | The typefaces, all under the SIL Open Font License. Source Serif 4 and Source Sans 3 are used by the prospectus and its figures, and Inter by the app. |
 | `tests/test_engine.py` | 46 tests on small made-up data sets, exported from the notebook cell marked `# [tests]`. |
 | `tests/test_app_data.py`, `tests/test_tracker_app.py` | 23 tests of the app. Its data files give the same backtest as the full data, its first page shows the engine's figures, and every control runs. |
 | `tools/export_engine.py` | Exports the engine and its tests again after the notebook was changed. |
 | `tools/check_buffer_rule.py` | Compares the buffer rule with the holdings the fund SPMO reports to the U.S. Securities and Exchange Commission. |
 | `tools/app_screenshot.py` | Takes the picture of the app that page 7 of the prospectus shows. |
-| `tools/make_submission.py` | Writes the two files for Moodle, with the student numbers, into `submission/`. |
+| `tools/make_submission.py` | Writes the two files for Moodle, with the student numbers, into `submission/`, and the Word file of the prospectus. |
 | `outputs/figures`, `outputs/tables` | Every figure (PNG, 200 dpi) and table (CSV, full precision) of the notebook. |
 | `outputs/prospectus` | The six figures of the prospectus, as the notebook draws them (SVG and PNG). |
 | `docs/methodology.md` | The rules and conventions on one page. |
-| `docs/decision_log.md` | What we decided and why. |
 | `docs/data_feasibility.md` | What Yahoo Finance, FRED, and Wikipedia can and cannot deliver, with the ticker mapping, the share counts, the coverage, and the estimate of the bias. |
 | `docs/assignment_compliance.md` | Where each requirement of the brief is met. |
 | `docs/validation_report.md` | What was tested, in which environment, and what was not tested. |
@@ -149,9 +154,9 @@ The only market data stored in this repository are in `app_data/`. They are mont
 
 ## Use of generative AI
 
-**Tools.** Claude Code (Anthropic), model Claude Fable 5.2, Codex (OpenAI), and Claude (Anthropic) on claude.ai, including model Claude Opus 5.5. No other AI tool was used.
+**Tools.** Claude Code (Anthropic), model Claude Fable 5.2, Codex (OpenAI), and Claude (Anthropic) on claude.ai, including model Claude Opus 5.5.
 
-**Role.** The AI was used as an assistant. Every decision was made by the group, including the strategy, the target client, the benchmark, the cost assumption, the data sources, the index rules, and the sample. A group member directed each working session with the AI.
+**Role.** The AI was used as an assistant. Every decision was made by the group, including the strategy, the target client, the benchmark, the cost assumption, the data sources, the index rules, and the sample.
 
 **Purpose.** Discussing possible strategies and data sources before the group chose its strategy, reading the brief and the lecture material, designing the data pipeline, writing the Python code of the notebook and the app and their automated tests to the group's specification, drafting the text and layout of this prospectus, and reviewing the draft against the brief. The group then revised every text in its own words.
 

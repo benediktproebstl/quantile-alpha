@@ -25,7 +25,7 @@ The reference date is the last trading day of February and August.
 
 * We select the best fifth of the eligible stocks by z-score. Ties are broken by the uncapped risk-adjusted value, then alphabetically. The number held is the number of eligible stocks divided by five, rounded, so one eligible stock more or fewer can change it by one.
 * The 20% buffer rule applies, with N the number of stocks to hold. The best 0.8 × N are selected. Stocks already held that rank within the best 1.2 × N are kept until N is reached. Remaining places go to the best stocks not yet selected.
-* We checked that the buffer belongs to this index. In the methodology of November 2026 (page 7) its paragraph follows the rules for the regional indices, so it can be read as applying to them alone. The holdings that the fund SPMO reports to the U.S. Securities and Exchange Commission show the buffer at work (`tools/check_buffer_rule.py`, notebook section 4.2, decision D1 in `decision_log.md`).
+* We checked that the buffer belongs to this index. In the methodology of November 2026 (page 7) its paragraph follows the rules for the regional indices, so it can be read as applying to them alone. The holdings that the fund SPMO reports to the U.S. Securities and Exchange Commission show the buffer at work (`tools/check_buffer_rule.py`, notebook section 4.2).
 * The quintiles Q1 to Q5, with Q5 the highest scores, are used for analysis only and have no buffer.
 
 ## Weights

@@ -33,7 +33,7 @@ We start from today's constituents and replay the change log backwards (notebook
 * The reconstructed index has 503 to 505 tickers at every reference date, which matches the known size of the index since second share classes were admitted in 2015.
 * The constituents table has its own "Date added" column. It agrees with the change log for 99.2% of today's members, and the notebook lists the disagreements in section 3.4.
 
-We made no cross-check against an independent membership dataset, because it would have been a further data source (`decision_log.md`, N2).
+We made no cross-check against an independent membership dataset, because it would have been a further data source.
 
 ## 4. Symbol mapping
 
@@ -146,7 +146,7 @@ The table shows the share of index issuers that can be ranked at the reference d
 | Stale valuations of eligible stocks while held | 0 | PASS (0) |
 | Prices positive, dates sorted and unique, December 2025 included | all true | PASS (all true) |
 
-The failing gates and the decision to continue are recorded in `decision_log.md` (S2).
+We continue although three gates fail. Yahoo deletes delisted companies, so no sample passes with Yahoo as the only source of prices. We measure the gap by a comparison with the index fund (section 8) and disclose it.
 
 ## 8. The size of the resulting bias
 
@@ -190,4 +190,4 @@ Spin-offs that Yahoo values wrongly without recording them twice cannot be detec
 * **Extreme returns** are shown in the notebook (section 11.2) and are neither altered nor removed.
 * **Sector labels** use today's classification only, from the constituents table for current members and from Yahoo's company profile for former members.
 * **Reproducibility over time.** Yahoo revises adjusted prices and share counts and removes delisted symbols. Two downloads a few minutes apart already differ in the sixth decimal of some prices, and results at the precision reported are unaffected. Between our runs of 25 November and 2 December 2026 the six performance measures changed by less than 0.001. A run several months later will lose the companies delisted in between and can differ visibly. The notebook prints a summary of the data each run used (section 11.4) and compares a run with the printed figures (section 12.6).
-* **Licensing.** Yahoo data are for personal use, and no raw price data are stored in the repository (the cache is excluded by `.gitignore`). The app's snapshot holds derived monthly figures only (`decision_log.md`, S7). The FRED series DGS3MO and USREC are public. Wikipedia text is licensed CC BY-SA 4.0 and is read live. S&P's methodology is quoted in the notebook only in short passages.
+* **Licensing.** Yahoo data are for personal use, and no raw price data are stored in the repository (the cache is excluded by `.gitignore`). The app's snapshot holds derived monthly figures only (`tracker_app.md`). The FRED series DGS3MO and USREC are public. Wikipedia text is licensed CC BY-SA 4.0 and is read live. S&P's methodology is quoted in the notebook only in short passages.

@@ -20,13 +20,13 @@ Where each requirement of the brief is met. **PASS** means that the requirement 
 | Implementation with rebalancing and transaction costs | PASS | Sections 4.6, 6.4, 8.1, 8.2, and 9.2 |
 | Risks and limitations with concentration, look-ahead bias, and survivorship bias | PASS | Sections 3.3, 5.2, 6.4, 8.3, 9.1, 9.3, and 12.3 |
 | Start and end dates set explicitly in the code | PASS | `Config` in section 1 |
-| Notebook reproduces every number, table, and figure | PASS | The notebook writes all figures and tables to `outputs/` (19 figures, 52 tables, and the six figures of the prospectus). Section 12.6 compares a run with the 318 key figures printed in the prospectus and in the notebook's texts |
+| Notebook reproduces every number, table, and figure | PASS | The notebook writes all figures and tables to `outputs/` (19 figures, 53 tables, and the six figures of the prospectus). Section 12.6 compares a run with the 352 key figures printed in the prospectus and in the notebook's texts |
 | Notebook runs start to finish in a fresh Google Colab session | CONFIRMED | We ran the notebook from start to finish in Google Colab. The run saved in the repository was made outside Colab with the same package versions (`requirements-dev.txt`), as `validation_report.md` records |
 | Setup instructions, data through an API, and no separate data files | PASS | Section 1 |
 | Generative-AI use disclosed with tools, purpose, and how outputs were checked | PASS | Section 12.5 of the notebook, page 7 of the prospectus, and the README hold the same text. It names the tools, their role and purpose, and how the output was checked |
 | Moodle group name and all members named | PASS | Group BC and its 6 members stand at the top of the notebook and on the cover of the prospectus. Student numbers appear only in the copies for Moodle (`tools/make_submission.py`) and stay out of this public repository |
 | Prospectus as a PDF with at most 7 content pages plus an optional cover, with references and app evidence inside | PASS | `investor_prospectus.pdf` has a cover and 7 content pages. The build script counts them and stops if a page overflows. The references, the AI disclosure, and the picture and links of the app are on page 7 |
-| Prospectus in which every number, table, and figure is reproduced by the notebook | PASS | Notebook section 12.6 writes the six figures and `tab_prospectus_key_figures.csv` with 318 key figures and their sources. `prospectus/build_prospectus.py` prints them and calculates nothing. Figures quoted from other sources are listed with their source in section 12.6. The picture of the app is the one exhibit that does not come from the notebook |
+| Prospectus in which every number, table, and figure is reproduced by the notebook | PASS | Notebook section 12.6 writes the six figures and `tab_prospectus_key_figures.csv` with 352 key figures and their sources. `prospectus/build_prospectus.py` prints them and calculates nothing. Figures quoted from other sources are listed with their source in section 12.6. The picture of the app is the one exhibit that does not come from the notebook |
 | Two files, under 50 MB in total | PASS | Notebook 2.9 MB, prospectus 0.4 MB |
 | Optional app that lets the user change a meaningful assumption and see performance and the benchmark comparison, with calculations consistent with the notebook | PASS | `tracker_app.py` offers six assumptions and three comparisons. Every change calls the notebook's `run_backtest`, and `tests/test_tracker_app.py` compares its figures with the engine's |
 | Optional app deployed on Streamlit, source on GitHub, and both URLs in prospectus and notebook | PASS | Source, dependencies (`requirements.txt`), and run instructions (`README.md`) are in the repository. The app is deployed at <https://quantile-alpha.streamlit.app> (`validation_report.md`, section 10) |
@@ -37,7 +37,7 @@ Lecture 5 adds one expectation that is not in the brief. The Monte Carlo section
 
 | Item | Status | Where |
 |---|---|---|
-| Decision log without invented approval or verification | PASS | `decision_log.md`. The use of generative AI is disclosed in notebook 12.5 and on page 7 of the prospectus |
+| No invented approval or verification | PASS | `validation_report.md` names what was tested and what was not. The use of generative AI is disclosed in notebook 12.5 and on page 7 of the prospectus |
 | Economic motivation with verified references | PASS | Section 0, references in 12.4 |
 | Historical constituents at each reference date, ticker mappings, reused tickers, and share classes | PASS | Section 3, `data_feasibility.md` |
 | Data-quality gates, with failures reported | PASS | Section 3.4, and `data_feasibility.md`, section 7 |

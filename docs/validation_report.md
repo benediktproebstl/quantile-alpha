@@ -1,10 +1,10 @@
 # Validation report
 
-Status of every verification step for the notebook run of 2 December 2026. **PASS** means that the step was executed and passed, with the evidence named. **NOT TESTED** means that it was not executed. Nothing is marked as passed on assumption.
+Status of every verification step for the notebook run of 3 December 2026, which uses the data downloaded on 2 December 2026. **PASS** means that the step was executed and passed, with the evidence named. **NOT TESTED** means that it was not executed. Nothing is marked as passed on assumption.
 
 ## 1. Automated tests (synthetic data)
 
-`pytest` in the repository root runs 69 tests. These are the 46 tests of the engine, which also run inside the notebook (section 11.1), and 23 tests of the app. All runs below were made on 2 December 2026 with the code as submitted.
+`pytest` in the repository root runs 69 tests. These are the 46 tests of the engine, which also run inside the notebook (section 11.1), and 23 tests of the app. All runs below were made on 3 December 2026 with the code as submitted.
 
 | Environment | Result |
 |---|---|
@@ -50,10 +50,10 @@ Section 6.2 of the notebook also recomputes the six required measures in plain p
 
 | Run | Result |
 |---|---|
-| The saved run of 2 December 2026. Fresh kernel, Python 3.13.18 with the versions of `requirements-dev.txt`, and the downloads the notebook made on that day between 11:38 and 12:21 UTC | PASS. 107 cells, 58 of them code, 0 errors. 46 of 46 tests, 23 of 23 checks, and 318 of 318 key figures as printed |
-| The same downloads with Python 3.11.18 and the same package versions | PASS. 0 errors, and all 318 key figures are the same |
-| The same downloads with the newest package versions (Python 3.13.18, pandas 3.1.2, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, yfinance 1.8.0) | PASS. 0 errors, and all 318 key figures are the same |
-| Inside Google Colab | CONFIRMED. We ran the notebook from start to finish in Google Colab. The saved run was made outside Colab, as the notebook states in section 11.4. Section 12.6 compares any later run with the 318 printed figures, so a run in Colab shows at its end whether it reproduces them |
+| The saved run of 3 December 2026. Fresh kernel, Python 3.13.18 with the versions of `requirements-dev.txt`, and the downloads the notebook made on 2 December 2026 between 11:38 and 12:21 UTC | PASS. 107 cells, 58 of them code, 0 errors. 46 of 46 tests, 23 of 23 checks, and 352 of 352 key figures as printed |
+| The same downloads with Python 3.11.18 and the same package versions | PASS. 0 errors, and all 352 key figures are the same |
+| The same downloads with the newest package versions (Python 3.13.18, pandas 3.1.2, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, yfinance 1.8.0) | PASS. 0 errors, and all 352 key figures are the same |
+| Inside Google Colab | CONFIRMED. We ran the notebook from start to finish in Google Colab. The saved run was made outside Colab, as the notebook states in section 11.4. Section 12.6 compares any later run with the 352 printed figures, so a run in Colab shows at its end whether it reproduces them |
 | The earlier run of 25 November 2026, with live downloads of that day | Between the runs of 25 November and 2 December 2026 the six performance measures changed by less than 0.001 |
 
 `python tools/export_engine.py --check` confirms that `quantile_alpha/engine.py` and `tests/test_engine.py` are identical to the notebook's engine and test cells.
@@ -68,11 +68,11 @@ Section 6.2 of the notebook also recomputes the six required measures in plain p
 
 ## 6. Index rules and figures quoted from other sources
 
-We read the construction rules from S&P Dow Jones Indices' *S&P Momentum Indices Methodology*, edition of November 2026. The parts used are the constituent selection, the constituent weightings, the rebalancing, appendices A and B, and the list of methodology changes. According to that list the rules for the S&P 500 Momentum index did not change during the sample. One change took effect in September 2015 (the treatment of spin-offs) and one in September 2026 (the 9% limit now applies to the company where it applied to each share class before, and the notebook applies it per company throughout). One rule can be read in two ways, which is the second weight limit, and both readings are run (decision log, A7).
+We read the construction rules from S&P Dow Jones Indices' *S&P Momentum Indices Methodology*, edition of November 2026. The parts used are the constituent selection, the constituent weightings, the rebalancing, appendices A and B, and the list of methodology changes. According to that list the rules for the S&P 500 Momentum index did not change during the sample. One change took effect in September 2015 (the treatment of spin-offs) and one in September 2026 (the 9% limit now applies to the company where it applied to each share class before, and the notebook applies it per company throughout). One rule can be read in two ways, which is the second weight limit, and both readings are run (notebook sections 4.3 and 8.1).
 
-**The buffer rule.** In the edition of November 2026 (page 7) the paragraph on the 20% buffer follows the rules for the regional indices. `tools/check_buffer_rule.py`, run on 2 December 2026, compares the rule with the holdings that the fund SPMO reports to the U.S. Securities and Exchange Commission. Over the twelve rebalances from March 2020 to September 2025 the fund kept 44 of the 62 stocks it already held that we rank between 1.0 and 1.2 times the target number, and it added 16 of the 160 it did not hold. The buffer rule reproduces 94.0% of the fund's 1,131 holdings from our ranking, and a plain best fifth 92.0% (decision log, D1).
+**The buffer rule.** In the edition of November 2026 (page 7) the paragraph on the 20% buffer follows the rules for the regional indices. `tools/check_buffer_rule.py`, run on 2 December 2026, compares the rule with the holdings that the fund SPMO reports to the U.S. Securities and Exchange Commission. Over the twelve rebalances from March 2020 to September 2025 the fund kept 44 of the 62 stocks it already held that we rank between 1.0 and 1.2 times the target number, and it added 16 of the 160 it did not hold. The buffer rule reproduces 94.0% of the fund's 1,131 holdings from our ranking, and a plain best fifth 92.0%.
 
-**Quoted figures.** Twelve figures in the prospectus come from other sources. Section 12.6 of the notebook lists each with its source, the place in the source, and a link. They were read at these sources on 2 December 2026. The fund fees are 0.13% for SPMO (Invesco, summary prospectus of 19 December 2025) and 0.0945% for SPY (State Street, fund page). S&P's long-run figures of the index come from *Momentum: A Practitioner's Guide* (Exhibit 2), the sector weight after the rebalance of September 2026 from S&P's article of 2 October 2026, and the trading-cost figures from Frazzini, Israel, and Moskowitz (2018).
+**Quoted figures.** Twelve figures in the prospectus come from other sources. Section 12.6 of the notebook lists each with its source, the place in the source, and a link. They were read at these sources on 2 December 2026. S&P's announcement of 7 May 2026 on the weight limit, which the prospectus cites on page 2, was read on 3 December 2026. The fund fees are 0.13% for SPMO (Invesco, summary prospectus of 19 December 2025) and 0.0945% for SPY (State Street, fund page). S&P's long-run figures of the index come from *Momentum: A Practitioner's Guide* (Exhibit 2), the sector weight after the rebalance of September 2026 from S&P's article of 2 October 2026, and the trading-cost figures from Frazzini, Israel, and Moskowitz (2018).
 
 ## 7. References
 
@@ -124,18 +124,20 @@ On 24 November 2026 the engine, the tests, and the executed notebook were given 
 
 **Effect on the results.** The reviewer measured the three stated uses of later information (notebook, section 2) at 0.07 percentage points a year together. One of its corrections changed the result visibly, and by chance. Amcor can no longer be ranked in March 2020, so one stock fewer is eligible, the strategy holds 90 stocks at that rebalance where it had held 91, and the stock that drops out is Nvidia, which doubled over the following six months. The strategy's net return is therefore 17.80% a year where it had been 17.96%, and its alpha 3.46% (t = 1.35). The notebook shows this sensitivity directly. With one stock fewer or one more at every rebalance the return is 17.76% or 17.50% (section 8.1).
 
-**Not reviewed again.** The corrections made after the second review and the additions of 2 December 2026 were tested (section 1) and compared with the run before them, but they were not given to a third review of this kind.
+**Not reviewed again.** The corrections made after the second review and the additions of 2 and 3 December 2026 were tested (section 1) and compared with the run before them, but they were not given to a third review of this kind.
 
 ## 10. Prospectus and tracker app
 
 **Prospectus.** `python prospectus/build_prospectus.py` was run on the outputs of the saved notebook run. The script
 
-* prints key figures from `outputs/tables/tab_prospectus_key_figures.csv`, which holds 318 of them, and calculates none itself,
-* checks 42 statements of the text against those figures, for example "the strategy returned more than the index fund", "alpha is positive but not statistically significant", and "equal weights trail the index fund", and stops if one no longer holds,
+* prints key figures from `outputs/tables/tab_prospectus_key_figures.csv`, which holds 352 of them, and calculates none itself,
+* checks 51 statements of the text against those figures, for example "the strategy returned more than the index fund", "alpha is positive but not statistically significant", and "equal weights trail the index fund", and stops if one no longer holds,
 * asks the browser, page by page, whether the content fits, and stops if a page overflows,
 * counts the pages of the PDF, which are a cover and 7 content pages.
 
-Every page was then looked at as an image. The PDF is A4, its text can be selected, and the typeface Inter is embedded. Read with the library `pypdf`, its text layer holds the numbers, minus signs, and brackets of every table. The PDF is 0.4 MB.
+Every page was then looked at as an image. The PDF is A4, its text can be selected, and the typefaces Source Serif 4 and Source Sans 3 are embedded. Read with the library `pypdf`, its text layer holds the numbers, minus signs, and brackets of every table, and the page titles read with their spaces. The PDF is 0.4 MB.
+
+**Word file.** `python prospectus/build_word.py` sets the same pages as a Word file (`investor_prospectus.docx`) from the page that the build script renders. We converted the file to PDF with LibreOffice 24.2 and compared the result with the prospectus. It has the same cover and 7 pages. Outside the charts, all 702 lines of text break at the same word, and each line stands within about 1 point of its place in the prospectus, where the browser sets text on a grid of 0.75 points (the one superscript, on page 3, stands 1.8 points higher). The rules, boxes, and pictures stand within half a point. In the Word file the charts are pictures, so their labels are no text. Word is told to break a line by hand in 7 places, where it could otherwise move a word to the other line. The comparison was made with LibreOffice. The file was not opened in Microsoft Word.
 
 **App.**
 
@@ -147,7 +149,7 @@ Every page was then looked at as an image. The PDF is A4, its text can be select
 | With the prospectus settings the app shows the figures of the saved notebook run | PASS. 17.80% a year is stored with the data, and the notebook gives 17.80% |
 | The route without a snapshot, which downloads through the engine | PASS on the downloads of the saved notebook run. The first page shows the same value of USD 10,000 as with the snapshot |
 | The tests of the app in the four environments of section 1 | PASS |
-| The app in a browser on a local server, with the layout, typeface, colours, charts, and the scenario link with equal weights | Looked at on 2 December 2026. The picture on page 7 of the prospectus was taken there with `tools/app_screenshot.py` |
+| The app in a browser on a local server, with the layout, typeface, colours, charts, and the scenario link with equal weights | Looked at on 3 December 2026. The picture on page 7 of the prospectus was taken there with `tools/app_screenshot.py` |
 | The deployed app, <https://quantile-alpha.streamlit.app>, opened in a headless browser on 2 December 2026 after the final code was pushed | PASS. The first page shows the figures of the notebook (USD 51,451 against USD 39,426, 17.8% a year, Sharpe ratio 0.96). The link with equal weights opens that scenario and shows 13.9% a year, as in the notebook's sensitivity table. The sequence of an impossible combination, the reset, and a change of the comparison ends without an error. The page holds no link to the repository |
 
 ## 11. Not tested
@@ -159,4 +161,5 @@ Every page was then looked at as an image. The PDF is A4, its text can be select
 | Yahoo's share counts company by company | Checked in aggregate, for the largest companies, and for the renamed companies only | Compare the market values in `outputs/tables/tab_holdings.csv` for one rebalance with the companies' reported share counts |
 | The app's download route on Streamlit's servers | Tested on a local computer only, and Yahoo may limit requests from shared servers | Delete `app_data/` in a test deployment and watch the first start |
 | The prospectus on paper | Checked as page images and through its text layer | Print one page |
+| The Word file in Microsoft Word | Converted and compared with LibreOffice only | Open it in Word and check that it has a cover and seven pages and the same line breaks as the PDF |
 | Wikipedia's change log against an independent membership source | It would need a further data source | Compare a few past quarter-ends with S&P's own announcements |

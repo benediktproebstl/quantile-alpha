@@ -6,7 +6,7 @@
 
 | Control | What it changes | Values |
 |---|---|---|
-| Compare with | The series of the comparison and of alpha, beta, and the information ratio | The index fund (SPY) as the benchmark, and two checks, which are the cap-weighted universe and the real fund on the same index (SPMO) |
+| Compare with | The series of the comparison and of alpha, beta, and the information ratio | The index fund (SPY) as the benchmark, and two checks, which are the cap-weighted universe and the momentum fund (SPMO), which tracks the same index |
 | Amount invested | The scale of the dollar figures only | Any amount from USD 100 |
 | Weights follow | `Config.weighting` | Market value times score (the prospectus), market value only, or equal weights |
 | Rebalanced | `Config.rebalance_months` | March and September (the prospectus), every quarter, or once a year in March |
@@ -42,7 +42,7 @@ A backtest reads three things from the engine's data bundle. These are the month
 
 The snapshot cannot change the settings of the momentum score, which are the look-back, the risk adjustment, and the share of the index held. Those need the daily prices, and the notebook covers them in section 8.1.
 
-The snapshot contains figures derived from Yahoo Finance data, and Yahoo's terms restrict redistributing its data. It holds no prices and no share counts, only monthly returns, scores, and weights. We decided to publish it, because without it a visitor would wait through the long first start described above (decision S7 in `decision_log.md`).
+The snapshot contains figures derived from Yahoo Finance data, and Yahoo's terms restrict redistributing its data. It holds no prices and no share counts, only monthly returns, scores, and weights. We decided to publish it, because without it a visitor would wait through the long first start described above.
 
 ## Running and testing
 
@@ -64,7 +64,7 @@ The app reads five environment variables. `QA_APP_DATA` names another snapshot f
 
 ## Design
 
-The app uses the design of the prospectus. It is a white page with light-grey tiles, a hairline border, rounded corners, and the typeface Inter, with green for gains and progress and orange for losses. The light theme is fixed in `.streamlit/config.toml`, the layout is one column of at most 900 pixels, and Streamlit's own menu is hidden. Inter is served from `static/` (SIL Open Font License, `static/OFL.txt`).
+The app has a screen design of its own. It is a white page with light-grey tiles, a hairline border, rounded corners, and the typeface Inter, with green for gains and progress and orange for losses. The light theme is fixed in `.streamlit/config.toml`, the layout is one column of at most 900 pixels, and Streamlit's own menu is hidden. Inter is served from `static/` (SIL Open Font License, `static/OFL.txt`).
 
 ## Deployment
 
