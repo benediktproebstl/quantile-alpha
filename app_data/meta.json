@@ -1,8 +1,8 @@
 {
- "created_utc": "2026-12-02 12:38",
+ "created_utc": "2026-12-03 19:10",
  "data_retrieved_utc": "2026-12-02 11:38",
  "note": "Written by tools/make_app_snapshot.py from the engine's data bundle.",
- "engine": "3bcfc2209861606f",
+ "engine": "5a2d327e41704e60",
  "config": {
   "first_holding_month": "2016-01",
   "last_holding_month": "2025-12",

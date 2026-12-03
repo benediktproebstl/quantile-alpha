@@ -19,7 +19,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from quantile_alpha import app_data
-from quantile_alpha.engine import CFG, P, drawdown_series, market_model, performance_stats, run_backtest, satellite_mix
+from quantile_alpha.engine import (CFG, P, display_name, drawdown_series, market_model, performance_stats, run_backtest,
+                                   satellite_mix)
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("QA_APP_DATA", ROOT / "app_data"))
@@ -28,11 +29,11 @@ INK, GREY, LIGHT, TILE, RULE, GREEN, ORANGE = "#000000", "#71717A", "#A1A1AA", "
 MINUS = "−"
 
 STRATEGY = "Strategy"
-NAME = {"Strategy": "Quantile Alpha", "SPY": "S&P 500 (SPY)", "Universe": "Cap-weighted universe", "SPMO": "Momentum fund (SPMO)"}
-OPTION = {"SPY": "S&P 500 (SPY)", "Universe": "Cap-weighted universe", "SPMO": "Real fund on the same index (check)"}
+NAME = {"Strategy": "Quantile Alpha", "SPY": "Index fund (SPY)", "Universe": "Cap-weighted universe", "SPMO": "Momentum fund (SPMO)"}
+OPTION = {"SPY": "Index fund (SPY)", "Universe": "Cap-weighted universe", "SPMO": "Momentum fund (SPMO)"}
 BENCHMARK_NOTE = {"SPY": "the S&P 500 index fund a retail investor would hold instead",
                   "Universe": "every index member that can be ranked, by market value, with the same calendar and costs",
-                  "SPMO": "a real fund that tracks the S&P 500 Momentum index, shown as a check of the backtest"}
+                  "SPMO": "the Invesco S&P 500 Momentum ETF, which tracks the same index, shown as a check of the backtest"}
 WEIGHTING = {"cap_score": "Size × score", "cap": "Size only", "equal": "Equal"}
 CALENDAR = {"Twice a year": (3, 9), "Quarterly": (3, 6, 9, 12), "Yearly": (3,)}
 NO_LIMIT = 1.0
@@ -544,15 +545,16 @@ st.html('<div style="height: 6px"></div>')
 targets = bt["targets"]
 trade_months = sorted(targets)
 left, right = st.columns([2, 1], vertical_alignment="bottom")
-left.html('<div class="qa-h">Holdings</div><div class="qa-note">Target weights at the close of the trade date. '
-          'Between two dates nothing is traded and the weights drift with prices.</div>')
+left.html('<div class="qa-h">Holdings</div><div class="qa-note">Weights at the close of the trade date. The rule sets the '
+          'weights one month earlier, within the weight limit, and prices move them until the trade. Between two dates '
+          'nothing is traded and the weights drift with prices.</div>')
 chosen = right.selectbox("Trade date", trade_months[::-1], format_func=lambda m: f"{sessions[m]:%d %B %Y}".lstrip("0"),
                          label_visibility="collapsed", key="trade_month")
 weights = targets[chosen].sort_values(ascending=False)
 names = bundle["forms"][chosen]["name"]
 top = float(weights.iloc[0])
 items = "".join(
-    f'<div class="qa-holding"><div class="l"><span><span class="r">{i}</span>{html.escape(str(names.get(sym, sym)))}'
+    f'<div class="qa-holding"><div class="l"><span><span class="r">{i}</span>{html.escape(display_name(names.get(sym, sym)))}'
     f'<span class="t">{html.escape(sym)}</span></span><span class="w">{pct(w)}</span></div>'
     f'<div class="qa-bar"><i style="width: {w / top * 100:.1f}%"></i></div></div>'
     for i, (sym, w) in enumerate(weights.head(10).items(), start=1))

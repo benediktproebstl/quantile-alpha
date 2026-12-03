@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENARIO = "?weighting=equal"
-WIDTH, SCALE, GAP = 430, 3, 12                     # window width in CSS pixels, device pixels per CSS pixel, gap between the parts
+WIDTH, SCALE, GAP = 430, 3, 6                      # window width in CSS pixels, device pixels per CSS pixel, gap between the parts
 
 
 def main(url, out=ROOT / "prospectus" / "app_screenshot.png"):
