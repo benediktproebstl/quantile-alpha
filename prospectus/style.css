@@ -248,6 +248,7 @@ table.routes td { padding-top: 0.75mm; padding-bottom: 0.75mm; line-height: 1.38
 .fine p { margin-bottom: 0.8mm; }
 .ai, .refs { column-count: 2; column-gap: 6mm; }
 .ai p, .refs p { orphans: 2; widows: 2; }
+.ai p { break-inside: avoid; }                      /* a paragraph of the disclosure stays in one column */
 .refs a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 1.5px; }
 
 /* plain glyphs, so every PDF text reader gets the numbers, brackets and minus signs */
